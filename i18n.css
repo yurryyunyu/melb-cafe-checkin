@@ -100,3 +100,23 @@ html[data-lang=en][data-ui-night] .settings .lang-setting button[data-set-lang=e
   html[data-lang=en] #tabbar a[data-tab=map]{flex:.75 1 0}
   html[data-lang=en] #camBtn{flex:0 0 44px}
 }
+
+/* v54: apply the same language control styles in Chinese mode. */
+html[data-lang=zh].booted.lang-home body #langToggle:not([hidden]){
+  border:var(--ui-border);background:var(--ui-surface);color:var(--ui-ink);
+  -webkit-text-fill-color:currentColor;box-shadow:var(--ui-shadow)}
+html[data-lang=zh] #langToggle [data-l],
+html[data-lang=zh] #langToggle .lang-sep{opacity:1;color:var(--ui-ink);-webkit-text-fill-color:currentColor}
+html[data-lang=zh].booted.lang-home body #langToggle:not([hidden]):active{box-shadow:none}
+html[data-lang=zh] #langToggle:focus-visible,
+html[data-lang=zh] .settings .lang-setting button:focus-visible{outline:3px solid var(--ui-gold);outline-offset:2px}
+
+html[data-lang=zh] .settings .lang-setting button{
+  border:var(--ui-border);background:var(--ui-surface);color:var(--ui-ink);-webkit-text-fill-color:currentColor}
+html[data-lang=zh] .settings .lang-setting button[data-set-lang=zh]{
+  background:var(--ui-ink);color:var(--ui-paper);border-color:var(--ui-line)}
+html[data-lang=zh]:is([data-live-phase=night],[data-ui-night]) .settings .lang-setting button[data-set-lang=zh]{
+  background:var(--ui-gold);color:var(--ui-on-gold);border:var(--ui-border)}
+
+html[data-lang=zh][data-live-phase=night] .settings .lang-setting button[data-set-lang=zh],
+html[data-lang=zh][data-ui-night] .settings .lang-setting button[data-set-lang=zh]{border-color:var(--ui-line)}
