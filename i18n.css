@@ -61,3 +61,42 @@ html[data-live-phase=night][data-lang=en] .settings .lang-setting [data-set-lang
 .settings .lang-row{flex-wrap:wrap;gap:6px}
 .settings .lang-setting button{font-size:14px}
 .qsss-lang-note{margin:8px 0 0;font-size:13px;line-height:1.4;opacity:.9}
+
+/* v53: English title, language controls and narrow bottom navigation. Chinese mode is unchanged. */
+html[data-lang=en].lang-home #topbar h1#title{
+  white-space:normal;overflow:visible;text-overflow:clip;font-size:17px;line-height:1.2;
+  letter-spacing:0;text-wrap:balance;overflow-wrap:normal;word-break:normal;padding:1px 0}
+@media(max-width:350px){
+  html[data-lang=en].lang-home #topbar h1#title{font-size:15px}
+}
+
+html[data-lang=en].booted.lang-home body #langToggle:not([hidden]){
+  border:var(--ui-border);background:var(--ui-surface);color:var(--ui-ink);
+  -webkit-text-fill-color:currentColor;box-shadow:var(--ui-shadow)}
+html[data-lang=en] #langToggle [data-l],
+html[data-lang=en] #langToggle .lang-sep{opacity:1;color:var(--ui-ink);-webkit-text-fill-color:currentColor}
+html[data-lang=en].booted.lang-home body #langToggle:not([hidden]):active{box-shadow:none}
+html[data-lang=en] #langToggle:focus-visible,
+html[data-lang=en] .settings .lang-setting button:focus-visible{outline:3px solid var(--ui-gold);outline-offset:2px}
+
+html[data-lang=en] .settings .lang-setting button{
+  border:var(--ui-border);background:var(--ui-surface);color:var(--ui-ink);-webkit-text-fill-color:currentColor}
+html[data-lang=en] .settings .lang-setting button[data-set-lang=en]{
+  background:var(--ui-ink);color:var(--ui-paper);border-color:var(--ui-line)}
+html[data-lang=en]:is([data-live-phase=night],[data-ui-night]) .settings .lang-setting button[data-set-lang=en]{
+  background:var(--ui-gold);color:var(--ui-on-gold);border:var(--ui-border)}
+
+html[data-lang=en][data-live-phase=night] .settings .lang-setting button[data-set-lang=en],
+html[data-lang=en][data-ui-night] .settings .lang-setting button[data-set-lang=en]{border-color:var(--ui-line)}
+
+@media(max-width:350px){
+  html[data-lang=en] #tabbar a,
+  html[data-lang=en] #tabbar a span:last-child,
+  html[data-lang=en] #camBtn .cam-label{font-size:13px;letter-spacing:-.02em}
+  html[data-lang=en] #tabbar a{padding-left:0;padding-right:0}
+  html[data-lang=en] #tabbar a[data-tab=list],
+  html[data-lang=en] #tabbar a[data-tab=footprint]{flex:1.5 1 0}
+  html[data-lang=en] #tabbar a[data-tab=records]{flex:1.25 1 0}
+  html[data-lang=en] #tabbar a[data-tab=map]{flex:.75 1 0}
+  html[data-lang=en] #camBtn{flex:0 0 44px}
+}
