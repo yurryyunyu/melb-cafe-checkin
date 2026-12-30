@@ -113,6 +113,7 @@ const SFX = {
 // ---------- typewriter dialogue with NPC barista ----------
 let dlgTimer = null, dlgHide = null;
 function say(msg, ms = 2600, name = '咖啡师 小豆', face = null, faceBg = '') {
+  if (window.I18N && I18N.lang === 'en') { msg = I18N.t(msg); name = I18N.t(name); } // v52: translate before the typewriter splits the text
   let d = document.getElementById('dlg');
   if (!d) { d = document.createElement('div'); d.id = 'dlg'; d.className = 'jwin'; d.innerHTML = '<canvas class="dlg-face" width="16" height="16"></canvas><div class="dlg-body"><div class="dlg-name"></div><div class="dlg-text"></div></div><span class="dlg-next">▼</span>';
     document.body.appendChild(d);
@@ -124,7 +125,7 @@ function say(msg, ms = 2600, name = '咖啡师 小豆', face = null, faceBg = ''
   dlgTimer = setInterval(() => { txt.textContent += chars[i++] || ''; if (i % 3 === 0) SFX.play('blip'); if (i >= chars.length) { clearInterval(dlgTimer); d.classList.add('done'); } }, 32);
   dlgHide = setTimeout(() => d.classList.remove('show'), ms + chars.length * 32);
 }
-function typeInto(el, text, speed = 34) { return new Promise(res => { const ch = [...text]; let i = 0; el.textContent = ''; const t = setInterval(() => { el.textContent += ch[i++] || ''; if (i >= ch.length) { clearInterval(t); res(); } }, speed); el._skip = () => { clearInterval(t); el.textContent = text; res(); }; }); }
+function typeInto(el, text, speed = 34) { return new Promise(res => { if (window.I18N && I18N.lang === 'en') text = I18N.t(text); const ch = [...text]; let i = 0; el.textContent = ''; const t = setInterval(() => { el.textContent += ch[i++] || ''; if (i >= ch.length) { clearInterval(t); res(); } }, speed); el._skip = () => { clearInterval(t); el.textContent = text; res(); }; }); }
 
 // ---------- overlay screens ----------
 function overlay() { let o = document.getElementById('jfx'); if (!o) { o = document.createElement('div'); o.id = 'jfx'; document.body.appendChild(o); } o.className = ''; o.classList.remove('hidden'); return o; }

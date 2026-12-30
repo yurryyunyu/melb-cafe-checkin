@@ -527,7 +527,7 @@ function hudF() { const L = levelInfo(), k = window.Valley ? Valley.clock() : nu
     <span class="fd-r bld" title="已建成的据点">${FD.icon('house')}<b>${s.open}</b><small>/${s.total}</small></span>
     ${k ? `<a class="fd-r day" href="#/calendar" id="fdDay" aria-label="小镇日历">${FD.icon('cal')}<b>${k.zh}·${k.dayOf}</b><small class="fd-wx" title="小镇天气（游戏内，非真实预报）">${k.wx ? k.wx.icon : ''}</small><small class="fd-time">${k.hhmm}</small></a>` : ''}
     <button class="fd-r mus${musicOn() ? ' on' : ''}" data-music aria-label="背景音乐" aria-pressed="${musicOn()}">${musicOn() ? '♪' : '♪̸'}</button></div>
-    ${fe ? `<a class="fd-fest" href="#/calendar">${fe.icon} 今天是 ${esc(fe.zh)}${fe.approx ? '（约）' : ''}</a>` : ''}
+    ${fe ? `<a class="fd-fest" href="#/calendar">${fe.icon} ${enL() ? 'Today is ' + esc(fe.en) : '今天是 ' + esc(fe.zh)}${fe.approx ? (enL() ? ' (approx.)' : '（约）') : ''}</a>` : ''}
     <div class="fd-st">${stBar()}</div>`; }
 // 🐄 ranch rucksack: tool-slot bar (reuses existing pages)
 const RK = [['calendar', '#/calendar', '日历', 'cal', '📅'], ['beans', '#/beans', '种子袋', 'bean', '🫘'], ['records', '#/records', '日记', 'quill', '📒'], ['footprint', '#/footprint', '背包', 'chest', '🎒'], ['shop', '#/shop', '杂货店', 'scroll', '🛒']];
@@ -540,8 +540,8 @@ function drawHud() {
     $('#hud').innerHTML = `<div class="hud-lv">Lv.${L.lv}</div><div class="hud-main"><div class="hud-title">${L.title}</div>
       ${stBar()}
       <div class="hud-bar"><span>XP</span><div class="xpbar"><i style="width:${L.pct}%"></i></div><em>${L.into}/${L.need}</em></div></div>
-      <div class="vl-clock" id="vlClock" data-season="${k.season}" data-phase="${k.phase}"><div class="vc-date">${k.wk} ${k.day}日</div>
-        <div class="vc-mid"><span class="vc-sky">${k.sky}</span><span class="vc-season">${k.icon}${k.zh}·${k.dayOf}</span>${R && k.wx ? `<span class="vc-wx" title="小镇天气（游戏内，非真实预报）">${k.wx.icon}${k.wx.zh}</span>` : ''}</div><div class="vc-time">${k.hhmm}</div>
+      <div class="vl-clock" id="vlClock" data-season="${k.season}" data-phase="${k.phase}"><div class="vc-date">${enL() ? ({'周日':'Sun','周一':'Mon','周二':'Tue','周三':'Wed','周四':'Thu','周五':'Fri','周六':'Sat'}[k.wk] || k.wk) + ' ' + k.day : k.wk + ' ' + k.day + '日'}</div>
+        <div class="vc-mid"><span class="vc-sky">${k.sky}</span><span class="vc-season">${k.icon}${enL() ? ({'春':'Spring','夏':'Summer','秋':'Autumn','冬':'Winter'}[k.zh] || k.zh) + ' ' + k.dayOf : k.zh + '·' + k.dayOf}</span>${R && k.wx ? `<span class="vc-wx" title="小镇天气（游戏内，非真实预报）">${k.wx.icon}${k.wx.zh}</span>` : ''}</div><div class="vc-time">${k.hhmm}</div>
         <a class="vc-gold" href="#/shop" aria-label="金币商店">${Valley.coinImg()}<b id="vlGold">${fmtN(totalCoins())}</b></a></div>
       <button class="mus-btn${musicOn() ? ' on' : ''}" data-music aria-label="背景音乐" aria-pressed="${musicOn()}">${PXI() ? PixUI.img(musicOn() ? 'note' : 'notex', 'pi') : musicOn() ? '🎵' : '🔕'}</button>${R && fe ? `<a class="rn-fest" href="#/calendar">${ic('flag', '🎌')} ${esc(fe.zh)}${fe.approx ? '（约）' : ''}</a>` : ''}${R ? rkBar() : ''}`;
     const qa = document.querySelector('#tabbar a[data-tab=list]'); if (qa) { const r = questState().ready; qa.classList.toggle('q-ready', r > 0); qa.dataset.qn = r || ''; }
@@ -784,10 +784,10 @@ function cafeCard(c) {
 // 🎉 festival banner (today, or the next one within a week)
 const showFestQuests = () => isV() || isF() || isXuan(); // 古风 included; sketch skipped (unfinished)
 function festBanner(mode) { if (!window.Fests || !showFestQuests()) return ''; const d = today(), f = Fests.on(d)[0];
-  if (f && mode !== 'soon') return `<a class="fest-banner today" href="#/calendar/${d.slice(0, 7)}">${ic('flag', '🎉')}<span><b>${f.icon} 今天是 ${esc(f.zh)}${f.approx ? '（约）' : ''}</b><small>${esc(f.en)} · ${f.kind === 'ph' ? '维州公众假期' : '墨尔本活动'} · 节日委托 +${FEST_BONUS} 金币</small></span></a>`;
+  if (f && mode !== 'soon') return `<a class="fest-banner today" href="#/calendar/${d.slice(0, 7)}">${ic('flag', '🎉')}<span><b>${f.icon} ${enL() ? 'Today is ' + esc(f.en) : '今天是 ' + esc(f.zh)}${f.approx ? (enL() ? ' (approx.)' : '（约）') : ''}</b><small>${esc(f.en)} · ${f.kind === 'ph' ? '维州公众假期' : '墨尔本活动'} · 节日委托 +${FEST_BONUS} 金币</small></span></a>`;
   if (mode === 'today') return '';
   const n = Fests.upcoming(d, 1)[0]; if (!n) return ''; const days = Math.round((Date.parse(n.date) - Date.parse(d)) / 864e5);
-  return days > 0 && days <= 7 ? `<a class="fest-banner soon" href="#/calendar/${n.date.slice(0, 7)}">${ic('cal', '📅')}<span><b>${days} 天后：${n.icon} ${esc(n.zh)}${n.approx ? '（约）' : ''}</b><small>${esc(n.en)} · ${n.date}</small></span></a>` : ''; }
+  return days > 0 && days <= 7 ? `<a class="fest-banner soon" href="#/calendar/${n.date.slice(0, 7)}">${ic('cal', '📅')}<span><b>${enL() ? 'In ' + days + (days === 1 ? ' day: ' : ' days: ') : days + ' 天后：'}${n.icon} ${enL() ? esc(n.en) : esc(n.zh)}${n.approx ? (enL() ? ' (approx.)' : '（约）') : ''}</b><small>${esc(n.en)} · ${n.date}</small></span></a>` : ''; }
 // One gentle action for the home screen. Story beats that are ready come first, then a new stamp
 // or a full region set, then today's check-in. Side stories wait until the cup is already logged.
 function todayPlan() {
@@ -1172,7 +1172,8 @@ function idleCtx() { const live = []; checkins.forEach(c => { if (c.createdAt &&
   const met = window.Npc && Npc.NPCS ? Npc.NPCS.filter(n => Npc.met(n.id)).map(n => n.id) : [];
   return {live, met, chapters: window.Story ? Story.progress() + (Story.finished() ? 1 : 0) : 0, cur: window.Story ? Story.cur() : 0, today: today()}; }
 if (window.Idle) Idle.setCtx(idleCtx);
-const idHM = ms => { const m = Math.max(0, Math.round(ms / 60000)), h = Math.floor(m / 60); return h ? `${h} 小时${m % 60 ? ' ' + (m % 60) + ' 分' : ''}` : `${m} 分钟`; };
+const enL = () => !!(window.I18N && I18N.lang === 'en'); // v52: dynamic strings built in English at the source
+const idHM = ms => { const m = Math.max(0, Math.round(ms / 60000)), h = Math.floor(m / 60); if (enL()) return h ? `${h} h${m % 60 ? ' ' + (m % 60) + ' min' : ''}` : `${m} min`; return h ? `${h} 小时${m % 60 ? ' ' + (m % 60) + ' 分' : ''}` : `${m} 分钟`; };
 const idIc = (sp, ic) => isXuan() ? `<span class="idle-sp" style="--c:${sp % 3};--r:${sp >= 3 ? 1 : 0}"></span>` : `<span class="idle-em">${ic}</span>`;
 const idNum = n => (Math.round(n * 10) / 10).toFixed(1).replace(/\.0$/, '');
 const mem = () => !!(window.Story && Story.finished());
@@ -1199,7 +1200,7 @@ function idleView() { const now = nowMs(), x = idleCtx(); Idle.sync(now); const 
   const idleMood = mem() ? '铺子里没有人了。炉火，是回忆里的。' : (window.Story && Story.ending() === 'lamp' ? '江湖淡了些。巷口的灯，今天也亮着。' : (window.Story && Story.ending() === 'first' ? '「第一颗」重新开了门。今天的第一锅，已经在响。' : '今天的巷口也亮着。不在的时候，炉火替你守着。'));
   app.innerHTML = `<div class="idle-hero vwin jwin"><div class="ih-art"></div><div class="ih-t"><b>老焙的小铺</b><small>${idleMood}</small></div></div>
     <div class="edu-notes vwin jwin idle-sum${P.full ? ' full' : ''}" id="idleSum"><div class="is-row"><span>待收</span><b id="idPendC">🪙 ${fmtN(P.c)}</b><b id="idPendB">🫘 ${fmtN(P.b)}</b></div><div class="xpbar idle-bar"><i style="width:${Math.min(100, Math.round(P.hours / P.capH * 100))}%"></i></div>
-      <small id="idPendH">已累积 ${idHM(P.hours * 3600000)} / 上限 ${P.capH} 小时${P.full ? ' · 仓库满了，有空来收一收。今天的巷口也亮着' : ''}</small>
+      <small id="idPendH">${enL() ? 'Accumulated ' : '已累积 '}${idHM(P.hours * 3600000)}${enL() ? ' / Cap ' + P.capH + ' hours' : ' / 上限 ' + P.capH + ' 小时'}${P.full ? (enL() ? ' · Storage is full, drop by to collect when you can. The alley light is on today too' : ' · 仓库满了，有空来收一收。今天的巷口也亮着') : ''}</small>
       <small id="idRate">每小时：🪙 ${idNum(R.c)}${B.n ? `（打卡加成后 ${idNum(R.c * B.mult)}）` : ''} · 🫘 ${idNum(R.b)}${chips.length ? ' · ' + chips.join(' · ') : ''}</small>
       <small class="idle-boost${B.n ? ' on' : ''}" id="idBoost">⚡ 打卡加成 ×${idNum(B.mult)}${B.n ? `（${B.n} 次打卡，还剩 ${idHM(B.left)}）` : '：今天出门真的打一次卡，铺子的产出 +50%（6 小时，最多 ×3）'}</small>
       <button class="btn" id="idleCollect"${P.c + P.b > 0 ? '' : ' disabled'}>领取 🪙${fmtN(P.c)} · 🫘${fmtN(P.b)}</button></div>
@@ -1850,6 +1851,7 @@ setInterval(() => { if (window.Music && Music.enabled) Music.mood(musicMood()); 
 function settingsHtml() {
   const on = window.JRPG && JRPG.SFX.on;
   return `<div class="section-title">${ic('gear', '⚙️')} 设置</div><div class="settings">
+    <div class="set-row lang-row"><span data-no-i18n>🌐 语言 / Language</span><span class="lang-setting"><button type="button" data-set-lang="zh" lang="zh-CN" data-no-i18n>中文</button><button type="button" data-set-lang="en" lang="en" data-no-i18n>English</button></span></div>
     <div class="set-row"><span>界面主题</span><span class="dim-toggle theme-sel" id="themeSel"><button data-theme="foundation" class="${THEME === 'foundation' ? 'on' : ''}" ${window.FD ? '' : 'disabled'}>🏰 城镇</button><button data-theme="ranch" class="${THEME === 'ranch' ? 'on' : ''}" ${window.JRPG && window.Valley ? '' : 'disabled'}>🐄 牧场</button><button data-theme="valley" class="${THEME === 'valley' ? 'on' : ''}" ${window.JRPG && window.Valley ? '' : 'disabled'}>🌾 田园</button><button data-theme="jrpg" class="${THEME === 'jrpg' ? 'on' : ''}" ${window.JRPG ? '' : 'disabled'}>⚔️ 古风</button><button data-theme="sketch" class="${THEME === 'sketch' ? 'on' : ''}">✏️ 手绘</button></span></div>
     <div class="set-row"><span>更多玩法</span><span class="set-links"><a href="#/story">主线</a><a href="#/qsss">《七时四十》</a><a href="#/loyalty">集卡</a><a href="#/idle">小铺</a><a href="#/edu">咖啡课</a><a href="#/sca">问答</a><a href="#/npc">图鉴</a></span></div>
     <div class="set-row"><span>📅 日历与节日</span><a class="btn ghost sm" href="#/calendar">打开日历 ›</a></div>
@@ -1996,6 +1998,7 @@ function render() {
   if (window.Npc) { try { paintNpc(app); if (v === 'cafe' && arg === 'hash') Npc.flag('hash', today()); if (v === 'map') npcVisitor(); npcSchedule(); } catch (e) { console.warn('npc', e); } }
   if (window.Story) { try { storySchedule(); } catch (e) { console.warn('story', e); } }
 }
+window.addEventListener('mcc:lang', () => { try { render(); } catch (e) {} }); // v52: rebuild dynamic strings in the new language
 window.addEventListener('hashchange', () => { npcHold = false; storyHold = false; closeSheet(); ['eduDlg', 'eduRankUp', 'npcDlg', 'storyDlg', 'pgDlg', 'lyDlg', 'psyDlg'].forEach(i => { const e = document.getElementById(i); if (e) e.remove(); }); const d = $('#dlg'); if (d && Date.now() - (d._at || 0) > 800) d.classList.remove('show'); render(); });
 render();
 if (window.Idle) setTimeout(idleAwayTry, 1200);

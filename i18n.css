@@ -1,0 +1,63 @@
+/* Language toggle: fixed on the home screen, never shown over the opening splash. */
+#langToggle{display:none}
+html.booted.lang-home body #langToggle:not([hidden]){
+  display:inline-flex;align-items:center;justify-content:center;gap:3px;position:fixed;
+  top:max(6px,env(safe-area-inset-top,0px));right:max(10px,env(safe-area-inset-right,0px));
+  z-index:600;min-width:64px;min-height:44px;height:44px;margin:0;padding:0 10px;box-sizing:border-box;
+  border:1.5px solid #8a6a3a;border-radius:999px;background:#f7f0df;color:#2a2018;
+  box-shadow:1px 1px 0 rgba(58,36,24,.35);font:800 14px/1 Arial,"PingFang SC","Noto Sans CJK SC",sans-serif;
+  letter-spacing:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#langToggle [data-l]{opacity:.62}
+#langToggle [data-l].on{opacity:1;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+#langToggle .lang-sep{opacity:.7}
+#langToggle:active{transform:translate(1px,1px);box-shadow:none}
+#langToggle:focus-visible{outline:3px solid #2e7dc8;outline-offset:2px}
+html.booted.lang-home body:has(#fdSplash,#vlSplash,#xuSplash) #langToggle{display:none!important}
+html.lang-home #topbar .top-right{margin-right:72px;margin-left:auto;flex:none;min-height:44px;display:flex;align-items:center}
+html[data-lang=en] #topbar h1{min-width:0}
+html[data-lang=en] .card .name,html[data-lang=en] .hero-txt{overflow-wrap:break-word}
+@media(max-width:360px){
+  html.booted.lang-home body #langToggle:not([hidden]){min-width:58px;padding:0 7px;right:max(6px,env(safe-area-inset-right,0px))}
+  html.lang-home #topbar .top-right{margin-right:64px}
+}
+.settings .lang-setting{display:inline-flex;gap:6px}
+.settings .lang-setting button{min-width:64px;min-height:44px;padding:4px 12px;border:1.5px solid #8a6a3a;border-radius:999px;background:#fffaf0;color:#2a2018;font-weight:700;cursor:pointer}
+html[data-lang=zh] .settings .lang-setting [data-set-lang=zh],
+html[data-lang=en] .settings .lang-setting [data-set-lang=en]{background:#3a2418;color:#f3e6c8;border-color:#c9a45a}
+@media print{#langToggle{display:none!important}}
+html[data-lang=en] .sh-item.equipped:before{content:"Equipped"}
+html[data-lang=en] .sh-item.equipped:is([data-item=bench],[data-item=flowerbed],[data-item=lantern],[data-item=scarecrow],[data-item=dog],[data-item=fountain]):before{content:"Placed"}
+
+/* English labels are longer: keep navigation and cards readable on narrow phones. */
+html[data-lang=en] #tabbar a{flex:1 1 0;min-width:0;font-size:13px;letter-spacing:0}
+html[data-lang=en] #tabbar a span:last-child{max-width:100%;white-space:nowrap;text-align:center}
+html[data-lang=en] #camBtn{flex:0 0 54px;min-width:0}
+@media(max-width:350px){html[data-lang=en] #tabbar a{font-size:11px}}
+html[data-lang=en] .edu-entry .ee-t small,
+html[data-lang=en] .npc-entry .ne-t small{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.3}
+html[data-lang=en] #cards .card .name,
+html[data-lang=en] #cards .card .sub{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.3}
+html[data-lang=en] .regions{grid-template-columns:repeat(2,minmax(0,1fr))}
+html[data-lang=en] .region{min-width:0}
+html[data-lang=en] .rg-top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 6px;margin-bottom:6px;align-items:start}
+html[data-lang=en] .rg-top>b{grid-column:1;grid-row:1;font-size:16px;overflow-wrap:anywhere}
+html[data-lang=en] .rg-top>small{grid-column:1/-1;grid-row:2;margin:0!important;font-size:12px;line-height:1.25}
+html[data-lang=en] .rg-top>span{grid-column:2;grid-row:1;white-space:nowrap;font-size:16px}
+
+html[data-lang=en] .cam-menu{width:max-content;max-width:calc(100vw - 24px)}
+html[data-lang=en] .cam-menu button{white-space:nowrap}
+html[data-lang=en] .section-title a{margin-left:12px}
+
+@media(max-width:379px){
+ html[data-lang=en] .fd-res{flex-wrap:wrap;overflow-x:visible}
+ html[data-lang=en] .fd-r{padding:3px 5px}
+}
+
+/* v52: night mode and theme tweaks for the language switch */
+html[data-live-phase=night] #langToggle{background:#2a241c;color:#f3e6c8;border-color:#c9a45a}
+html[data-live-phase=night] .settings .lang-setting button{background:#2a241c;color:#f3e6c8;border-color:#8a6a3a}
+html[data-live-phase=night][data-lang=zh] .settings .lang-setting [data-set-lang=zh],
+html[data-live-phase=night][data-lang=en] .settings .lang-setting [data-set-lang=en]{background:#c9a45a;color:#1a1613;border-color:#e7cf8e}
+.settings .lang-row{flex-wrap:wrap;gap:6px}
+.settings .lang-setting button{font-size:14px}
+.qsss-lang-note{margin:8px 0 0;font-size:13px;line-height:1.4;opacity:.9}
