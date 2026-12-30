@@ -50,3 +50,8 @@ html[data-theme=foundation] .ly-cover{background:linear-gradient(160deg,#f4e7c4,
 .ly-clue.locked{opacity:.72;font-style:normal}
 .ly-tip{padding-top:8px;border-top:1px dashed rgba(42,32,24,.2)}
 html[data-xuan] .ly-clue,html[data-xuan] .ly-tip{color:#2a2018}
+
+/* v49 集卡册字号和夜间未盖卡片对比度 */
+html[data-xuan] .ly-stamp small,html[data-xuan] .ly-story small{font-size:12px;display:block;overflow:visible;-webkit-line-clamp:unset;overflow-wrap:anywhere}
+html[data-xuan][data-live-phase=night] .ly-stamp.miss,html[data-xuan][data-live-phase=night] .ly-story.miss{opacity:1;background:#2A2623;border-color:#6b5a44;color:#F6F1E8}
+html[data-xuan][data-live-phase=night] .ly-stamp.miss small,html[data-xuan][data-live-phase=night] .ly-story.miss small{color:#F6F1E8;opacity:1}

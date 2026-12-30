@@ -372,3 +372,75 @@ function splash(force) {
 if (on()) preload();
 window.Xuan = {on, C, SERIF, pavilion, iconUrl, drawHero, portrait, box, paintGround, decorate, kit, splash, mountains, paperTex, preload, img: n => BASE + n + '.webp', kindOf, sceneCanvas, skyCanvas, ready: () => Promise.all(['hero', 'keeper', ...KINDS.map(k => 'b-' + k)].map(n => { const im = img(n); return ok(im) ? 1 : new Promise(r => { im.addEventListener('load', r, {once: true}); im.addEventListener('error', r, {once: true}); }); }))};
 })();
+
+/* v49: 夜间正文为浅色；根据实际背景，让浅色面板里的继承文字保持深色 */
+(() => {
+  const H = document.documentElement;
+  const active = () => H.dataset.theme === 'jrpg' && H.dataset.xuan === '1' && H.dataset.livePhase === 'night';
+  const parse = str => {
+    const out = []; const re = /rgba?\(([^)]+)\)/g; let m;
+    while ((m = re.exec(str))) {
+      const v = m[1].split(/[\s,\/]+/).filter(Boolean).map(parseFloat);
+      if (v.length >= 3) out.push([v[0], v[1], v[2], v.length > 3 ? v[3] : 1]);
+    }
+    return out;
+  };
+  const lum = c => {
+    const a = c.slice(0,3).map(v => { v /= 255; return v <= .04045 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); });
+    return .2126*a[0] + .7152*a[1] + .0722*a[2];
+  };
+  let queued = false;
+  function scan() {
+    queued = false;
+    if (!document.body) return;
+    if (!active()) {
+      document.querySelectorAll('[data-ui-surface]').forEach(e => e.removeAttribute('data-ui-surface'));
+      return;
+    }
+    const surfaces = new Map();
+    const root = [26,22,19];
+    for (const e of document.body.querySelectorAll('*')) {
+      if (e instanceof SVGElement && e.ownerSVGElement) continue;
+      const parent = surfaces.get(e.parentElement) || {rgb:root, light:false};
+      let cur = parent, mark = '';
+      const s = getComputedStyle(e);
+      const bg = parse(s.backgroundColor)[0];
+      let rgb = parent.rgb;
+      const blend = c => {
+        const a = c[3];
+        rgb = [0,1,2].map(i => c[i]*a + rgb[i]*(1-a));
+      };
+      if (bg && bg[3] > 0) blend(bg);
+      const im = s.backgroundImage;
+      if (im && im !== 'none') {
+        const rest = im.replace(/url\((?:"[^"]*"|'[^']*'|[^)]*)\)/g, '');
+        if (rest.includes('gradient')) {
+          const cs = parse(rest);
+          // Ignore transparent stops; blend the average gradient colour.
+          if (cs.length) {
+            const avg = [0,1,2,3].map(i => cs.reduce((n,c) => n+c[i],0)/cs.length);
+            blend(avg);
+          }
+        }
+      }
+      const light = lum(rgb) > .18;
+      cur = {rgb,light};
+      if (light !== parent.light) mark = light ? 'light' : 'dark';
+      surfaces.set(e,cur);
+      if (mark) { if (e.getAttribute('data-ui-surface') !== mark) e.setAttribute('data-ui-surface',mark); }
+      else if (e.hasAttribute('data-ui-surface')) e.removeAttribute('data-ui-surface');
+    }
+  }
+  const schedule = () => { if (!queued) { queued = true; queueMicrotask(scan); } };
+  const start = () => {
+    scan();
+    new MutationObserver(ms => {
+      if (ms.some(m => m.type !== 'attributes' || m.target === H || active())) {
+        if (active() || H.dataset.xuan !== '1' || document.querySelector('[data-ui-surface]')) schedule();
+      }
+    }).observe(H,{subtree:true,childList:true,attributes:true,attributeFilter:['class','hidden','open','data-live-phase','data-theme','data-xuan','data-skin']});
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',start,{once:true});
+  else start();
+  addEventListener('load',schedule,{once:true});
+})();

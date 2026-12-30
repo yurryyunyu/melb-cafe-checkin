@@ -542,3 +542,19 @@ html[data-xuan] .qsss-ch .qc-tag{font-size:12px}
 html[data-xuan] .vl-quests .ink-ic,html[data-xuan] .vl-quests .ink-ic svg,html[data-xuan] .vl-quests.folded .ink-ic svg{width:28px;height:28px}
 html[data-xuan] .qc-lock{width:20px;height:20px;opacity:1}
 html[data-xuan] .qsss-ch.locked .qc-lock{opacity:1}
+
+/* ================= v49 第三轮风格修改 ================= */
+/* 2. 正文使用共用墨色；夜间浅色卡片保持深色字 */
+html[data-theme=jrpg][data-xuan],html[data-theme=jrpg][data-xuan] body,html[data-theme=jrpg][data-xuan] #app{color:var(--ui-ink)}
+html[data-xuan][data-live-phase=night] :is(#app>.empty,#app>.hint,#app>p,#app>.list-count,#app>.count){color:var(--ui-ink)}
+:where(html[data-theme=jrpg][data-xuan][data-live-phase=night] [data-ui-surface=light]){color:#1A1613}
+:where(html[data-theme=jrpg][data-xuan][data-live-phase=night] [data-ui-surface=dark]){color:#F6F1E8}
+/* 3. 首页节日日期和同区说明 */
+html[data-xuan] #homeMore .fest-banner small,html[data-xuan] #homeMore .npc-entry .ne-t small{color:#5A524C;opacity:1}
+/* 4. 老焙的小铺说明允许换行 */
+html[data-xuan] #homeMore #idleEntry .ee-t small{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+/* 7. 牧场和田园底栏：16×16 像素图显示为 32×32 */
+html[data-theme][data-skin=valley] #tabbar a .ti,html[data-theme][data-skin=valley] #tabbar a.active .ti{box-sizing:content-box;width:32px;height:32px;background-size:32px 32px;background-position:center;background-origin:content-box;image-rendering:pixelated}
+html[data-theme][data-skin=valley] .cam-circle:before{width:32px;height:32px;flex:none;background-size:32px 32px}
+/* 8. 首页天气 */
+html[data-xuan] .lw-strip .lw-meta small{font-size:12px}

@@ -360,7 +360,7 @@ function paraClass(t) {
 }
 
 
-const LOCK_SVG = '<svg class="qc-lock" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><rect x="1" y="1" width="18" height="18" rx="4" fill="#f6edd4" stroke="#c9a45a" stroke-width="1.2"/><path d="M7 9.2V7.4a3 3 0 0 1 6 0v1.8" fill="none" stroke="#2a2018" stroke-width="1.4" stroke-linecap="round"/><rect x="6.2" y="9" width="7.6" height="6.2" rx="1.3" fill="none" stroke="#2a2018" stroke-width="1.3"/><circle cx="10" cy="12.2" r="0.9" fill="#2a2018"/></svg>';
+const LOCK_SVG = '<svg class="qc-lock" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><rect x="1" y="1" width="18" height="18" rx="4" fill="#F6F1E8" stroke="#C49A4A" stroke-width="1"/><path d="M7 9.2V7.4a3 3 0 0 1 6 0v1.8" fill="none" stroke="#1A1613" stroke-width="1" stroke-linecap="round"/><rect x="6.2" y="9" width="7.6" height="6.2" rx="1.3" fill="none" stroke="#1A1613" stroke-width="1"/><circle cx="10" cy="12.2" r="0.9" fill="#2a2018"/></svg>';
 
 function listHtml(esc, nameOf, visited) {
   sync(visited);

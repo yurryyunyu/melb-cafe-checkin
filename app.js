@@ -843,13 +843,13 @@ function todayCard() {
 }
 
 function inkIcon(name) {
-  const box = '<rect x="1.25" y="1.25" width="25.5" height="25.5" rx="5.5" fill="#f6edd4" stroke="#c9a45a" stroke-width="1.5"/>';
-  const ink = 'fill="none" stroke="#2a2018" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"';
+  const box = '<rect x="1.25" y="1.25" width="25.5" height="25.5" rx="5.5" fill="#F6F1E8" stroke="#C49A4A" stroke-width="1"/>';
+  const ink = 'fill="none" stroke="#1A1613" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"';
   const paths = {
     scroll: `<path d="M8 7.2h10.2a2 2 0 0 1 2 2V21H9.2a2.4 2.4 0 0 1 0-4.8H20" ${ink}/><path d="M8 7.2V6.2A2 2 0 0 0 6 4.2H5.4V18.5A2.2 2.2 0 0 0 7.6 20.7H20" ${ink}/>`,
     book: `<path d="M6.8 6.8h6c.6 0 1.3.3 1.8.8.5-.5 1.2-.8 1.8-.8h6v14.2h-5.5c-.7 0-1.4.2-2 .7-.6-.5-1.3-.7-2-.7H6.8V6.8z" ${ink}/><path d="M14.6 7.4v13.6" ${ink}/>`,
-    stamp: `<rect x="8" y="8.2" width="12" height="12" rx="2" ${ink}/><circle cx="14" cy="14.2" r="2.6" ${ink}/><path d="M9.5 6.4h9" fill="none" stroke="#c9a45a" stroke-width="1.4" stroke-linecap="round"/>`,
-    lantern: `<path d="M14 5.2v2M10 8h8M10.6 8.4c0 4.2 1.1 8.2 3.4 10.2 2.3-2 3.4-6 3.4-10.2z" ${ink}/><path d="M12 12.6h4" fill="none" stroke="#c9a45a" stroke-width="1.2" stroke-linecap="round"/><path d="M12.4 18.8h3.2" ${ink}/>`,
+    stamp: `<rect x="8" y="8.2" width="12" height="12" rx="2" ${ink}/><circle cx="14" cy="14.2" r="2.6" ${ink}/><path d="M9.5 6.4h9" fill="none" stroke="#C49A4A" stroke-width="1" stroke-linecap="round"/>`,
+    lantern: `<path d="M14 5.2v2M10 8h8M10.6 8.4c0 4.2 1.1 8.2 3.4 10.2 2.3-2 3.4-6 3.4-10.2z" ${ink}/><path d="M12 12.6h4" fill="none" stroke="#C49A4A" stroke-width="1" stroke-linecap="round"/><path d="M12.4 18.8h3.2" ${ink}/>`,
     lesson: `<path d="M7.6 19.6V8.6L14 7l6.4 1.6v11L14 18z" ${ink}/><path d="M14 7.2v10.8" ${ink}/><path d="M9.4 12.2h3.2M15.4 12.6h3.2" ${ink}/>`,
     cap: `<path d="M5.4 12.2L14 8.6l8.6 3.6L14 15.8Z" ${ink}/><path d="M8 13.2v4c2.2 2 9.8 2 12 0v-4" ${ink}/><path d="M22.6 12.2v6" ${ink}/>`,
     mask: `<path d="M7.2 10.2c0-3 3-5 6.8-5s6.8 2 6.8 5c0 5-2.8 8-6.8 8s-6.8-3-6.8-8z" ${ink}/><path d="M10.4 12.2c.2-1.2 1.2-1.8 2-1.2M17.6 12.2c-.2-1.2-1.2-1.8-2-1.2" ${ink}/><path d="M12.2 16.2c.6.5 1.4.5 2 0" ${ink}/>`
