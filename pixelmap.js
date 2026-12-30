@@ -149,6 +149,7 @@ function create(wrap, region, opt) {
     world.style.width = W * s + 'px'; world.style.height = H * s + 'px';
     world.querySelectorAll('.px-layer').forEach(l => { l.style.width = W * s + 'px'; l.style.height = H * s + 'px'; });
     sprites.forEach(o => { const st = o.el.style; st.left = Math.round((o.x - (o.ax || 0)) * s) + 'px'; st.top = Math.round((o.y - (o.ay || 0)) * s) + 'px'; st.zIndex = o.z || (o.label ? 1 : o.hero ? 9999 : Math.round(o.y) + 10);
+      if (kit && kit.name === 'xuan' && (o.id || o.el === ring)) st.setProperty('--px-depth', st.zIndex);
       if (o.w && !o.label) { st.width = o.w * s + 'px'; st.height = o.h * s + 'px'; } });
     wrap.style.setProperty('--s', s);
     if (deco && deco.layout) deco.layout(s);

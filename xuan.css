@@ -572,3 +572,14 @@ html[data-xuan] #homeMore #npcEntry .ne-t small{white-space:normal;overflow:visi
 html[data-theme][data-ranch] #rkBar .rk-slot small{font-size:12px;line-height:1.2;white-space:nowrap}
 /* 街名显示在建筑上方；地图脚本会写入行内 z-index，因此覆盖它 */
 html[data-xuan] .px-street{z-index:9001!important}
+
+/* ================= v51 第五轮风格修改 ================= */
+/* 默认地图：标记不再隔离层叠上下文，店名和编号留在各自的标记内，并统一显示在所有建筑上方。 */
+html[data-xuan] .px-wrap[data-skin=xuan] .px-mk{z-index:auto!important}
+/* 建筑之间保留原来的前后顺序：阴影和光晕、建筑、闪光 */
+html[data-xuan] .px-wrap[data-skin=xuan] .px-mk:before,
+html[data-xuan] .px-wrap[data-skin=xuan] .px-mk.done .xu-glow{z-index:calc(var(--px-depth,10) * 3)}
+html[data-xuan] .px-wrap[data-skin=xuan] .px-mk .px-cafe.xu-b{z-index:calc(var(--px-depth,10) * 3 + 1)}
+html[data-xuan] .px-wrap[data-skin=xuan] .px-mk .px-spark{z-index:calc(var(--px-depth,10) * 3 + 2)}
+html[data-xuan] .px-wrap[data-skin=xuan] .px-range{z-index:calc(var(--px-depth,10) * 3 + 1)!important}
+html[data-xuan] .px-wrap[data-skin=xuan] .px-mk .xu-plq{z-index:calc(4000 + var(--px-depth,10))}
