@@ -45,3 +45,8 @@ html[data-xuan] .ly-sheet{background:#f3e6c8;border:2px solid #8a6a3a;border-rad
 html[data-theme=jrpg] .ly-cover{border-radius:4px}
 html[data-theme=foundation] .ly-cover{background:linear-gradient(160deg,#f4e7c4,#e4d0a4);border-color:#6b4a2a}
 @media (max-width:360px){.ly-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+.ly-clue,.ly-tip{font-size:13px;line-height:1.55;margin:8px 0 0;color:#2a2018}
+.ly-clue.locked{opacity:.72;font-style:normal}
+.ly-tip{padding-top:8px;border-top:1px dashed rgba(42,32,24,.2)}
+html[data-xuan] .ly-clue,html[data-xuan] .ly-tip{color:#2a2018}

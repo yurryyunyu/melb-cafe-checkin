@@ -8,7 +8,7 @@ const TITLE = '七时四十';
 const DISC = '本连载角色均为虚构，与各店真实员工无关。咖啡馆只作故事里的接头与地理。';
 const RATING = '建议 13+，含近未来科幻动作场面';
 const SH_URL = 'https://yurryyunyu.github.io/sh-cafe-checkin/';
-const SH_LINE = '卷一《午午线》在上海咖啡打卡里连载。';
+const SH_LINE = '《午午线》在上海咖啡打卡里连载。';
 const CHAPTERS = [
   {
     "n": 1,
@@ -107,6 +107,138 @@ const CHAPTERS = [
 ];
 
 const byN = Object.fromEntries(CHAPTERS.map(c => [c.n, c]));
+const CARD_DATA = [
+  {
+    "id": "qsss:1",
+    "cafeId": "patricia",
+    "chapter": 1,
+    "unlockChapter": 1,
+    "name": "落下的挡板",
+    "text": "这间店没有座位，人都站在窄台边喝。挡板是别处落下的——杯子还热，却递不出来。",
+    "clue": "扫描认的不是脸，是袖口底下那道红痕。能按住杯子的人，腕带上有焦痕；焦痕的来路，比写上去的名字更早。",
+    "linksTo": "拒门的标记；按杯那个人的计时习惯",
+    "payoffChapter": 2,
+    "tip": "只在工作日营业，周末关门，以官网为准。菜单很简单，点 White 或 Filter。",
+    "tipSource": "https://patriciacoffee.com.au/pages/our-menu"
+  },
+  {
+    "id": "qsss:2",
+    "cafeId": "codeblackflinders",
+    "chapter": 2,
+    "unlockChapter": 2,
+    "name": "复亮的一节",
+    "text": "店开在 Flinders Lane，里侧有专门的手冲吧台。灭掉的车灯又一节一节亮起来，像有人把总闸推了回去。",
+    "clue": "能同时掐灭一条线路的人，也能让灯按节拍活过来。分工牌上还有两格是空的；灯是沿着谁先走过的街，一节一节回来的。",
+    "linksTo": "按杯那个人的计时；还空着的两个位置",
+    "payoffChapter": 7,
+    "tip": "他们把这里叫 Morning Bar，手冲吧台常有限量和罕见的豆，适合先看当日的滤泡。",
+    "tipSource": "https://codeblackcoffee.com.au/pages/flinders-lane"
+  },
+  {
+    "id": "qsss:3",
+    "cafeId": "hardwaresoc",
+    "chapter": 3,
+    "unlockChapter": 3,
+    "name": "慢半拍的门",
+    "text": "Hardware Street 这家店不接受订位。转角的挡板又顿了一下，又勉强抬起来。",
+    "clue": "同一条红痕，不是每家店都立刻落锁。有的门慢半拍——慢的那半拍里，通常有人刚从墙边走过，或有人还想把这扇门留着。",
+    "linksTo": "拒门是不是同一套规则",
+    "payoffChapter": 8,
+    "tip": "官网写明本店只接受现场排队。来这里多半是为早午餐，不只是外带一杯。",
+    "tipSource": "https://www.hardwaresociete.com/visit"
+  },
+  {
+    "id": "qsss:4",
+    "cafeId": "bbb",
+    "chapter": 4,
+    "unlockChapter": 4,
+    "name": "递出街的杯",
+    "text": "店不大，天花板上挂着一排椅子。小伯克街上有人把一杯还热的东西往街外递，像在借一双手。",
+    "clue": "被递出去的不一定是喝的。纸片上如果有数字，写法会跟倒计时同一格式。",
+    "linksTo": "把人送出街的预告；倒计时的写法",
+    "payoffChapter": 7,
+    "tip": "这里做的是 Seven Seeds 的咖啡。",
+    "tipSource": "https://sevenseeds.com.au/pages/brother-baba-budan"
+  },
+  {
+    "id": "qsss:5",
+    "cafeId": "dukes",
+    "chapter": 5,
+    "unlockChapter": 5,
+    "name": "整点前的空档",
+    "text": "旗舰店开在 Flinders Lane 的 Ross House。窗下，轨道震动比杯子先到。",
+    "clue": "他说「不要提前进入下一场」，像在守一个整点。整点之前的空档是用来换东西的，不是用来出镜的。",
+    "linksTo": "他守整点的规矩",
+    "payoffChapter": 9,
+    "tip": "他们只做有机认证的豆。周日关门，以官网为准。周六开得晚一些。",
+    "tipSource": "https://www.dukescoffee.com.au/pages/about"
+  },
+  {
+    "id": "qsss:6",
+    "cafeId": "stali",
+    "chapter": 6,
+    "unlockChapter": 6,
+    "name": "赞美般的稳定",
+    "text": "这里是 2005 年的起点店，开在南墨尔本的 Yarra Place。南边桌子上，有人把「稳定」说得像一句赞美。",
+    "clue": "耳后那条细线不是装饰。说「完美」的人，连危险也会被改写成无事。谁公开谈那套口味规则，谁就离这条线最近。",
+    "linksTo": "耳后的细线；那位顾问",
+    "payoffChapter": 8,
+    "tip": "奶咖可点招牌屋拼 Orthodox。官网写这是 2005 年起的原屋拼，Flat White 或 Long Black 都适合。",
+    "tipSource": "https://stali.com.au/products/st-ali-orthodox"
+  },
+  {
+    "id": "qsss:7",
+    "cafeId": "marketlane",
+    "chapter": 7,
+    "unlockChapter": 7,
+    "name": "市场通道",
+    "text": "店开在 Prahran Market 里，入口朝向市场通道，推车和人挤在一起。",
+    "clue": "人最多的时候最适合碰面。谁在通道里停下来，不一定是来买菜的——有人在给还空着的两个位置找人。",
+    "linksTo": "还空着的两个位置",
+    "payoffChapter": 9,
+    "tip": "这里做滤泡也做意式。周六日上午有蘑菇汉堡，卖完为止；周二上午十点有公开的咖啡品鉴。",
+    "tipSource": "https://marketlane.com.au/pages/prahran-market-cafe"
+  },
+  {
+    "id": "qsss:8",
+    "cafeId": "industrybeans",
+    "chapter": 8,
+    "unlockChapter": 8,
+    "name": "同一笔交易",
+    "text": "这是改装过的仓库，烘焙车间和用餐的地方在同一座楼里。仓库改过的光很稳，稳得不像自然光。",
+    "clue": "那位顾问说：「接上线，或自己承担下一场的暴露。」线能让门重新为你开，也能让你再也听不见街声。两句话是同一笔交易。",
+    "linksTo": "耳后的细线与街声的冲突",
+    "payoffChapter": 10,
+    "tip": "这里是总部，仓库里同时有店和烘焙车间。官网上常推的是 Bubble Coffee 和 Porcini Nest。",
+    "tipSource": "https://industrybeans.com/pages/fitzroy-cafe-and-roastery"
+  },
+  {
+    "id": "qsss:9",
+    "cafeId": "proudmary",
+    "chapter": 9,
+    "unlockChapter": 9,
+    "name": "边与名",
+    "text": "店在 Collingwood 的 Oxford Street，早餐能一直点到下午。街上的热还在，指令已经冷了。",
+    "clue": "七时四十对上过一次，对上的不是时间。他把她放到自己人的边上，却仍把她的名字写进格子里——边和名，不是同一侧。",
+    "linksTo": "七时四十；他站在哪一边",
+    "payoffChapter": 10,
+    "tip": "他们自己烘豆，也做全天早餐。官网上的说法是：不必在好咖啡和好早餐里二选一。",
+    "tipSource": "https://www.proudmarycoffee.com.au/pages/proud-mary-cafe"
+  },
+  {
+    "id": "qsss:10",
+    "cafeId": "sevenseeds",
+    "chapter": 10,
+    "unlockChapter": 10,
+    "name": "还空着的两格",
+    "text": "海军蓝的门脸开在 Carlton 的 Berkeley Street，在仓库区的街上很好认。门关上之后，名字还在格子里。",
+    "clue": "标记又深了一档。倒计时还会再对准那个整点；空着的两格不会一直空下去。",
+    "linksTo": "倒计时还会再来；还空着的两个位置",
+    "payoffChapter": 11,
+    "tip": "可自带容器加 House Blend 或 F.Bomb Filter Blend。店里不接受订位，座位很多，大桌位可能要等。",
+    "tipSource": "https://sevenseeds.com.au/pages/seven-seeds-carlton"
+  }
+];
 const obj = o => (o && typeof o === 'object' && !Array.isArray(o) ? o : {});
 function norm(s) {
   s = obj(s);
@@ -125,6 +257,11 @@ const cafeName = (id, nameOf) => {
   const c = list.find(x => x.id === id);
   return c ? c.name : id;
 };
+const cafeShort = id => {
+  const list = root.SEED_CAFES || [];
+  const c = list.find(x => x.id === id);
+  return (c && c.short) || (c && c.name) || id;
+};
 const isUnlocked = n => !!S.unlocked[n];
 const hasText = n => !!(byN[n] && Array.isArray(byN[n].paras) && byN[n].paras.length);
 const visitedHas = (visited, id) => !!(visited && (visited.has ? visited.has(id) : visited[id] || (Array.isArray(visited) && visited.includes(id))));
@@ -132,7 +269,7 @@ const visitedHas = (visited, id) => !!(visited && (visited.has ? visited.has(id)
 function canUnlock(n, visited) {
   const ch = byN[n]; if (!ch) return false;
   if (isUnlocked(n)) return true;
-  if (n > 1 && !isUnlocked(n - 1)) return false;
+  if (n > 1 && !isRead(n - 1)) return false;
   return visitedHas(visited, ch.cafeId);
 }
 function sync(visited) {
@@ -151,13 +288,15 @@ function markRead(n) {
   S.read[n] = Date.now(); save();
 }
 const unlockedNs = () => CHAPTERS.filter(c => isUnlocked(c.n)).map(c => c.n);
+const isRead = n => !!S.read[n];
+const readNs = () => CHAPTERS.filter(c => isRead(c.n)).map(c => c.n);
 const progress = () => unlockedNs().length;
 
 function status(n, visited) {
   const ch = byN[n]; if (!ch) return null;
   const unlocked = isUnlocked(n);
   const ready = !unlocked && canUnlock(n, visited);
-  const prev = n > 1 && !isUnlocked(n - 1);
+  const prev = n > 1 && !isRead(n - 1);
   return {
     n: ch.n, title: ch.title, cafeId: ch.cafeId,
     sceneCafeIds: ch.sceneCafeIds || [],
@@ -183,13 +322,14 @@ function entryHtml(esc, visited) {
   const p = progress(), N = CHAPTERS.length;
   const ready = st && (st.unlocked || st.ready);
   let sub;
-  if (p === 0) sub = '在 Patricia Coffee Brewers 打卡，解锁第 1 章';
+  if (p === 0) sub = '到 Patricia 打卡，解锁第 1 章';
   else if (st && st.unlocked && st.hasText && !st.read) sub = '第 ' + st.n + ' 章《' + st.title + '》可以开读';
   else if (st && st.unlocked && !st.hasText) sub = '第 ' + st.n + ' 章已解锁，正文稍后更新';
   else if (st && st.ready) sub = '第 ' + st.n + ' 章可以解锁';
   else if (p >= N) sub = '前 10 章已全部解锁';
-  else sub = '下一章《' + next.title + '》· 到推荐店打卡解锁';
-  return `<a class="edu-entry vwin jwin qsss-entry${ready ? ' ready' : ''}" href="#/qsss" id="qsssEntry"><span class="ee-ic">📕</span><span class="ee-t"><b>连载 · 《${esc(TITLE)}》</b><small>${esc(RATING)} · ${esc(sub)}</small></span><span class="ee-bar"><i style="width:${Math.round(p / N * 100)}%"></i></span><span class="ee-go">›</span></a>`;
+  else sub = '下一章《' + next.title + '》· 到推荐店打卡';
+  const ic = (root.inkIcon && root.inkIcon('book')) || '<span class="ee-ic ink-ic" aria-hidden="true"></span>';
+  return `<a class="edu-entry vwin jwin qsss-entry${ready ? ' ready' : ''}" href="#/qsss" id="qsssEntry">${ic}<span class="ee-t"><b>连载 · 《${esc(TITLE)}》</b><small>建议 13+ · ${esc(sub)}</small></span><span class="ee-bar"><i style="width:${Math.round(p / N * 100)}%"></i></span><span class="ee-go">›</span></a>`;
 }
 
 function cafeHintHtml(cafeId, visited, esc, nameOf) {
@@ -206,6 +346,9 @@ function cafeHintHtml(cafeId, visited, esc, nameOf) {
   if (h.unlocked) {
     return `<a class="qsss-hint vwin jwin" href="#/qsss/${h.n}" id="qsssHint"><span class="qh-k">连载 · 《${esc(TITLE)}》</span><b>第 ${h.n} 章《${esc(h.title)}》已解锁</b><small>正文稍后更新。角色为虚构，与本店真实员工无关。</small></a>`;
   }
+  if (h.n > 1 && !isRead(h.n - 1)) {
+    return `<a class="qsss-hint vwin jwin" href="#/qsss" id="qsssHint"><span class="qh-k">连载 · 《${esc(TITLE)}》</span><b>第 ${h.n} 章《${esc(h.title)}》还不能解锁</b><small>请先读完上一章，再到这里打卡。角色为虚构，与本店真实员工无关。</small></a>`;
+  }
   return `<a class="qsss-hint vwin jwin" href="#/qsss" id="qsssHint"><span class="qh-k">连载 · 《${esc(TITLE)}》</span><b>在这里打卡，解锁第 ${h.n} 章《${esc(h.title)}》</b><small>角色为虚构，与本店真实员工无关。</small></a>`;
 }
 
@@ -216,31 +359,38 @@ function paraClass(t) {
   return 'qsss-p';
 }
 
+
+const LOCK_SVG = '<svg class="qc-lock" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><rect x="1" y="1" width="18" height="18" rx="4" fill="#f6edd4" stroke="#c9a45a" stroke-width="1.2"/><path d="M7 9.2V7.4a3 3 0 0 1 6 0v1.8" fill="none" stroke="#2a2018" stroke-width="1.4" stroke-linecap="round"/><rect x="6.2" y="9" width="7.6" height="6.2" rx="1.3" fill="none" stroke="#2a2018" stroke-width="1.3"/><circle cx="10" cy="12.2" r="0.9" fill="#2a2018"/></svg>';
+
 function listHtml(esc, nameOf, visited) {
   sync(visited);
-  const rows = allStatus(visited).map(st => {
+  const all = allStatus(visited);
+  const nextGo = all.find(st => !st.unlocked && (st.n === 1 || isRead(st.n - 1)));
+  const rows = all.map(st => {
     const cafe = cafeName(st.cafeId, nameOf);
-    let sub, cls = 'qsss-ch', href = '', tag;
+    let sub, cls = 'qsss-ch', href = '', tag = '', lock = '';
     if (st.unlocked && st.hasText) {
       cls += ' open'; href = `#/qsss/${st.n}`; tag = st.read ? '已读' : '可阅读';
       sub = `推荐店：${cafe}`;
     } else if (st.unlocked) {
       cls += ' soon'; href = `#/qsss/${st.n}`; tag = '即将更新';
       sub = `已解锁 · 正文稍后更新 · 推荐店：${cafe}`;
-    } else if (st.needPrev) {
-      cls += ' locked'; tag = '未解锁';
-      sub = `先完成上一章，再到 ${cafe} 打卡`;
+    } else if (nextGo && st.n === nextGo.n) {
+      cls += ' ready-unlock'; href = `#/cafe/${st.cafeId}`;
+      tag = `<span class="qc-go">去 ${esc(cafeShort(st.cafeId))}</span>`;
+      sub = `推荐店：${cafe}`;
     } else {
-      cls += ' locked'; tag = '未解锁';
-      sub = `到 ${cafe} 打卡解锁`;
+      cls += ' locked'; tag = '未解锁'; lock = LOCK_SVG;
+      sub = (st.n === 1 || isRead(st.n - 1)) ? `到 ${cafe} 打卡解锁` : `先完成上一章，再到 ${cafe} 打卡`;
     }
-    const inner = `<span class="qc-n">第 ${st.n} 章</span><b>${esc(st.title)}</b><small>${esc(sub)}</small><span class="qc-tag">${esc(tag)}</span>`;
+    const tagHtml = /<span/.test(tag) ? tag : esc(tag);
+    const inner = `<span class="qc-n">第 ${st.n} 章</span><b>${esc(st.title)}</b><small>${esc(sub)}</small><span class="qc-tag">${lock}${tagHtml}</span>`;
     return href ? `<a class="${cls}" href="${href}" data-ch="${st.n}">${inner}</a>` : `<div class="${cls}" data-ch="${st.n}">${inner}</div>`;
   }).join('');
+  const headIc = (root.inkIcon && root.inkIcon('book')) || '<span class="qh-ic ink-ic" aria-hidden="true"></span>';
   return `<div class="qsss-page" id="qsssList">
-    <div class="qsss-head"><span class="qh-ic">📕</span><div><h2>《${esc(TITLE)}》</h2><p>近未来墨尔本 · 打卡即翻章。卷一《CITY 标记》前 10 章。</p></div></div>
-    <p class="qsss-rate" id="qsssRate">${esc(RATING)}</p>
-    <p class="qsss-disc">${esc(DISC)}</p>
+    <div class="qsss-head">${headIc}<div><h2>《${esc(TITLE)}》</h2><p>近未来墨尔本 · 打卡即翻章。《七时四十》卷一，前 10 章。</p></div></div>
+    <div class="qsss-notice" id="qsssRate"><p class="qsss-rate">${esc(RATING)}</p><p class="qsss-disc">${esc(DISC)}</p></div>
     <div class="qsss-chs">${rows}</div>
     <p class="qsss-foot">第 11 章起及卷二、卷三将在正文定稿后加入，不提前编造标题。</p>
     <p class="qsss-sh">${esc(SH_LINE)} <a href="${esc(SH_URL)}" target="_blank" rel="noopener" id="qsssShLink">打开上海应用</a></p>
@@ -254,9 +404,7 @@ function readerHtml(n, esc, nameOf, visited) {
   const cafe = cafeName(st.cafeId, nameOf);
   if (!st.unlocked) {
     return `<div class="qsss-page qsss-locked-r" id="qsssReader" data-ch="${st.n}">
-      <div class="qsss-head"><span class="qh-ic">🔒</span><div><h2>第 ${st.n} 章《${esc(st.title)}》</h2><p>${st.needPrev ? '请先完成上一章。' : ''}到 <a href="#/cafe/${esc(st.cafeId)}">${esc(cafe)}</a> 打卡后解锁。</p></div></div>
-      <p class="qsss-rate">${esc(RATING)}</p>
-      <p class="qsss-disc">${esc(DISC)}</p>
+      <div class="qsss-head">${LOCK_SVG}<div><h2>第 ${st.n} 章《${esc(st.title)}》</h2><p>${st.needPrev ? '请先完成上一章。' : ''}到 <a href="#/cafe/${esc(st.cafeId)}">${esc(cafe)}</a> 打卡后解锁。</p></div></div>
       <a class="btn" href="#/qsss">返回目录</a>
     </div>`;
   }
@@ -272,9 +420,7 @@ function readerHtml(n, esc, nameOf, visited) {
   }
   if (!st.hasText) {
     return `<div class="qsss-page qsss-soon-r" id="qsssReader" data-ch="${st.n}">
-      <div class="qsss-head"><span class="qh-ic">📕</span><div><h2>第 ${st.n} 章《${esc(st.title)}》</h2><p>本章已解锁，正文稍后更新。</p></div></div>
-      <p class="qsss-rate">${esc(RATING)}</p>
-      <p class="qsss-disc">${esc(DISC)}</p>
+      <div class="qsss-head"><div><h2>第 ${st.n} 章《${esc(st.title)}》</h2><p>本章已解锁，正文稍后更新。</p></div></div>
       <p class="hint">推荐店：<a href="#/cafe/${esc(st.cafeId)}">${esc(cafe)}</a></p>
       ${nextHtml}
       <a class="btn ghost" href="#/qsss">返回目录</a>
@@ -286,8 +432,6 @@ function readerHtml(n, esc, nameOf, visited) {
     return `<p class="${cls}">${html}</p>`;
   }).join('');
   return `<div class="qsss-page qsss-reader" id="qsssReader" data-ch="${st.n}">
-    <p class="qsss-rate">${esc(RATING)}</p>
-    <p class="qsss-disc">${esc(DISC)}</p>
     <article class="qsss-paper" id="qsssPaper">${body}</article>
     <p class="hint">推荐店：<a href="#/cafe/${esc(st.cafeId)}">${esc(cafe)}</a></p>
     ${nextHtml}
@@ -295,14 +439,14 @@ function readerHtml(n, esc, nameOf, visited) {
   </div>`;
 }
 
-const cards = () => CHAPTERS.map(c => ({
-  id: 'qsss:' + c.n, kind: 'qsss', ch: c.n, pack: TITLE,
-  name: `《${TITLE}》第 ${c.n} 章 · ${c.title}`,
-  line: c.n === 1 ? '这杯不出。' : '正文稍后更新。',
-  tag: 'hero'
+const cards = () => CARD_DATA.map(c => ({
+  id: c.id, kind: 'qsss', ch: c.chapter, pack: TITLE,
+  name: c.name, line: c.text, clue: c.clue, unlockChapter: c.unlockChapter,
+  tip: c.tip, tipSource: c.tipSource, cafeId: c.cafeId, linksTo: c.linksTo,
+  payoffChapter: c.payoffChapter, tag: 'hero'
 }));
 
-const Qsss = {KEY, TITLE, DISC, RATING, SH_URL, SH_LINE, CHAPTERS, sync, canUnlock, isUnlocked, unlockedNs, progress, status, allStatus, hintFor, markRead, entryHtml, cafeHintHtml, listHtml, readerHtml, cards, hasText, reload() { S = load(); }, get state() { return S; }};
+const Qsss = {KEY, TITLE, DISC, RATING, SH_URL, SH_LINE, CHAPTERS, CARD_DATA, sync, canUnlock, isUnlocked, isRead, unlockedNs, readNs, progress, status, allStatus, hintFor, markRead, entryHtml, cafeHintHtml, listHtml, readerHtml, cards, hasText, reload() { S = load(); }, get state() { return S; }};
 root.Qsss = Qsss;
 if (typeof module !== 'undefined') module.exports = Qsss;
 })();

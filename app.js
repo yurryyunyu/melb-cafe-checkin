@@ -173,8 +173,8 @@ function dailyQuests(day = today()) {
 const questState = (day = today()) => { const q = dailyQuests(day); return {q, done: q.filter(x => x.done).length, ready: q.filter(x => x.done && !x.claimed).length, all: q.every(x => x.claimed)}; };
 function questBoard(compact) {
   const S = questState(), coin = isV() ? Valley.coinImg() : '🪙', N = S.q.length;
-  if (compact && !questOpen()) return `<button class="vwin jwin vl-quests compact folded${S.all ? ' all' : ''}${S.ready ? ' ready' : ''}" id="vlQuests" data-qfold aria-expanded="false">${ic('scroll', '📜')}<b>每日委托</b><span class="vqf-n">${S.done}/${N}</span>${S.all ? '<span class="vqf-s">✔ 全部完成</span>' : S.ready ? `<span class="vqf-s ready">· 可领 ${S.ready}</span>` : `<span class="vqf-s">· 奖励 ${coin}+XP</span>`}<span class="vqf-arr">▸</span></button>`;
-  return `<div class="vwin jwin vl-quests${S.all ? ' all' : ''}${compact ? ' compact open' : ''}" id="vlQuests"><div class="vq-head"${compact ? ' data-qfold aria-expanded="true"' : ''}>${ic('scroll', '📜')}<b>今日委托</b><small>${S.done}/${N}</small><span class="vq-reset">每天 0 点刷新</span>${compact ? '<span class="vqf-arr">▾</span>' : ''}</div>
+  if (compact && !questOpen()) return `<button class="vwin jwin vl-quests compact folded${S.all ? ' all' : ''}${S.ready ? ' ready' : ''}" id="vlQuests" data-qfold aria-expanded="false">${PXI() ? ic('scroll', '📜') : inkIcon('scroll')}<b>每日委托</b><span class="vqf-n">${S.done}/${N}</span>${S.all ? '<span class="vqf-s">✔ 全部完成</span>' : S.ready ? `<span class="vqf-s ready">· 可领 ${S.ready}</span>` : `<span class="vqf-s">· 奖励 ${coin}+XP</span>`}<span class="vqf-arr">▸</span></button>`;
+  return `<div class="vwin jwin vl-quests${S.all ? ' all' : ''}${compact ? ' compact open' : ''}" id="vlQuests"><div class="vq-head"${compact ? ' data-qfold aria-expanded="true"' : ''}>${PXI() ? ic('scroll', '📜') : inkIcon('scroll')}<b>今日委托</b><small>${S.done}/${N}</small><span class="vq-reset">每天 0 点刷新</span>${compact ? '<span class="vqf-arr">▾</span>' : ''}</div>
     ${S.all ? `<div class="vq-all">🎉 今天的委托全部完成！奖励 ${coin} +${QUEST_BONUS} · +${QUEST_ALL_XP} XP 已领取</div>` : ''}
     ${S.all && compact ? '' : S.q.map(x => `<div class="vq-row${x.done ? ' done' : ''}${x.claimed ? ' claimed' : ''}" data-q="${x.id}"><span class="vq-ic">${ic(x.icon, '•')}</span><span class="vq-t">${esc(x.t)}</span>${x.claimed ? '<span class="vq-ok">✔ 已领取</span>' : x.done ? `<button class="vq-claim" data-claim="${x.id}">领取 ${coin}${x.c}<small>+${questXPof(x)}XP</small></button>` : `<span class="vq-c">${coin}${x.c}<small>+${questXPof(x)}XP</small></span>`}</div>`).join('')}
     ${!S.all ? `<div class="vq-foot">${N === 3 ? '三' : '四'}项都领取再奖励 ${coin}+${QUEST_BONUS} · +${QUEST_ALL_XP} XP</div>` : ''}</div>`;
@@ -564,7 +564,8 @@ function loyaltyCtx() {
   const cafes = allCafes().map(c => ({id: c.id, name: c.name, short: c.short || c.name, region: regionOf(c.id).r.id, regionName: regionOf(c.id).r.name, closed: !!c.closed, seed: !c.custom}));
   const st = window.Story, unique = new Set(checkins.filter(ci => ci.cafeId && cafeById(ci.cafeId)).map(ci => ci.cafeId)).size;
   const qsss = window.Qsss ? (Qsss.sync(visitedIds()), Qsss.unlockedNs()) : [];
-  return {counts, cafes, qsss, story: st ? {pro: st.seen('pro'), chapters: st.CH.filter(ch => st.done(ch.n)).map(ch => ch.n), sides: st.sideIds.filter(id => st.seen(id)), ending: st.ending(), unique: storyCtx().cafes} : {pro: false, chapters: [], sides: [], ending: null, unique}};
+  const qsssRead = window.Qsss ? Qsss.readNs() : [];
+  return {counts, cafes, qsss, qsssRead, story: st ? {pro: st.seen('pro'), chapters: st.CH.filter(ch => st.done(ch.n)).map(ch => ch.n), sides: st.sideIds.filter(id => st.seen(id)), ending: st.ending(), unique: storyCtx().cafes} : {pro: false, chapters: [], sides: [], ending: null, unique}};
 }
 function lyCelebrateBits(name) {
   if (!window.Loyalty) return [];
@@ -840,6 +841,24 @@ function todayCard() {
   const btn = p.act === 'checkin' ? `<button class="btn" id="todayGo" data-act="checkin">${esc(p.go)}</button>` : `<a class="btn" id="todayGo" href="${esc(p.href)}">${esc(p.go)}</a>`;
   return `<section class="today-card vwin jwin" id="todayCard"><small class="td-k">${esc(p.kicker)}</small><b class="td-t">${esc(p.title)}</b><p>${esc(p.sub)}</p>${btn}</section>`;
 }
+
+function inkIcon(name) {
+  const box = '<rect x="1.25" y="1.25" width="25.5" height="25.5" rx="5.5" fill="#f6edd4" stroke="#c9a45a" stroke-width="1.5"/>';
+  const ink = 'fill="none" stroke="#2a2018" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"';
+  const paths = {
+    scroll: `<path d="M8 7.2h10.2a2 2 0 0 1 2 2V21H9.2a2.4 2.4 0 0 1 0-4.8H20" ${ink}/><path d="M8 7.2V6.2A2 2 0 0 0 6 4.2H5.4V18.5A2.2 2.2 0 0 0 7.6 20.7H20" ${ink}/>`,
+    book: `<path d="M6.8 6.8h6c.6 0 1.3.3 1.8.8.5-.5 1.2-.8 1.8-.8h6v14.2h-5.5c-.7 0-1.4.2-2 .7-.6-.5-1.3-.7-2-.7H6.8V6.8z" ${ink}/><path d="M14.6 7.4v13.6" ${ink}/>`,
+    stamp: `<rect x="8" y="8.2" width="12" height="12" rx="2" ${ink}/><circle cx="14" cy="14.2" r="2.6" ${ink}/><path d="M9.5 6.4h9" fill="none" stroke="#c9a45a" stroke-width="1.4" stroke-linecap="round"/>`,
+    lantern: `<path d="M14 5.2v2M10 8h8M10.6 8.4c0 4.2 1.1 8.2 3.4 10.2 2.3-2 3.4-6 3.4-10.2z" ${ink}/><path d="M12 12.6h4" fill="none" stroke="#c9a45a" stroke-width="1.2" stroke-linecap="round"/><path d="M12.4 18.8h3.2" ${ink}/>`,
+    lesson: `<path d="M7.6 19.6V8.6L14 7l6.4 1.6v11L14 18z" ${ink}/><path d="M14 7.2v10.8" ${ink}/><path d="M9.4 12.2h3.2M15.4 12.6h3.2" ${ink}/>`,
+    cap: `<path d="M5.4 12.2L14 8.6l8.6 3.6L14 15.8Z" ${ink}/><path d="M8 13.2v4c2.2 2 9.8 2 12 0v-4" ${ink}/><path d="M22.6 12.2v6" ${ink}/>`,
+    mask: `<path d="M7.2 10.2c0-3 3-5 6.8-5s6.8 2 6.8 5c0 5-2.8 8-6.8 8s-6.8-3-6.8-8z" ${ink}/><path d="M10.4 12.2c.2-1.2 1.2-1.8 2-1.2M17.6 12.2c-.2-1.2-1.2-1.8-2-1.2" ${ink}/><path d="M12.2 16.2c.6.5 1.4.5 2 0" ${ink}/>`
+  };
+  const inner = paths[name] || paths.book;
+  return `<span class="ee-ic ink-ic" aria-hidden="true"><svg viewBox="0 0 28 28" width="28" height="28">${box}${inner}</svg></span>`;
+}
+window.inkIcon = inkIcon;
+
 function homeMore() {
   const bits = [storyEntry(), qsssEntry(), loyaltyEntry(), idleEntry(), eduEntry(), scaEntry(), npcEntry(), (isV() || isF()) ? questBoard(true) : '', festBanner('soon')].filter(Boolean).join('');
   if (!bits) return '';
@@ -877,10 +896,10 @@ const eduCtx = () => ({checkins, beans, cafe: cafeById, sig: sigOf, sigMatch, re
 const eduRankTitle = () => window.Edu ? Edu.RANKS[Edu.rank()] : '';
 const eduItemName = id => { const it = window.PixShop && PixShop.byId(id); return it ? it.name : ({grinder: '手摇磨豆机', cupcoat: '杯测白袍', mortar: '咖啡学士帽'})[id] || id; };
 function eduEntry() { if (!window.Edu) return ''; const r = Edu.rank(), N = Edu.CH.length, x = eduCtx();
-  if (r >= N) return `<a class="edu-entry vwin jwin done" href="#/edu" id="eduEntry"><span class="ee-ic">🎓</span><span class="ee-t"><b>咖啡课 · 全部完成</b><small>称号：${esc(Edu.RANKS[r])} · 随时回来复习</small></span><span class="ee-go">›</span></a>`;
+  if (r >= N) return `<a class="edu-entry vwin jwin done" href="#/edu" id="eduEntry">${inkIcon('lesson')}<span class="ee-t"><b>咖啡课 · 全部完成</b><small>称号：${esc(Edu.RANKS[r])} · 随时回来复习</small></span><span class="ee-go">›</span></a>`;
   const ch = Edu.CH[r], st = Edu.chapterState(ch, x), req = st.tasks.filter(t => !t.opt), dn = req.filter(t => t.done).length;
   const nxt = !st.read ? '听老焙讲课' : !st.tasksDone ? `任务 ${dn}/${req.length}` : '可以参加小测验了！';
-  return `<a class="edu-entry vwin jwin${st.ready ? ' ready' : ''}" href="#/edu/${ch.n}" id="eduEntry" data-ch="${ch.n}"><span class="ee-ic">${ch.icon}</span><span class="ee-t"><b>咖啡课 · 第 ${ch.n} 章 ${esc(ch.title)}</b><small>${esc(Edu.RANKS[r])} · ${esc(ch.topic)} · ${nxt}</small></span><span class="ee-bar"><i style="width:${Math.round(r / N * 100)}%"></i></span><span class="ee-go">›</span></a>`; }
+  return `<a class="edu-entry vwin jwin${st.ready ? ' ready' : ''}" href="#/edu/${ch.n}" id="eduEntry" data-ch="${ch.n}">${inkIcon('lesson')}<span class="ee-t"><b>咖啡课 · 第 ${ch.n} 章 ${esc(ch.title)}</b><small>${esc(Edu.RANKS[r])} · ${esc(ch.topic)} · ${nxt}</small></span><span class="ee-bar"><i style="width:${Math.round(r / N * 100)}%"></i></span><span class="ee-go">›</span></a>`; }
 function eduAva(cls = 'edu-ava') { return `<span class="${cls}" data-mentor>焙</span>`; }
 function paintMentor(root) { if (!isV() || !window.Valley) return; root.querySelectorAll('[data-mentor]').forEach(el => { try { el.textContent = ''; el.classList.add('px'); el.appendChild(Valley.portraitEl(Valley.villager(Edu.MENTOR.id, 7), 2)); } catch (e) { el.textContent = '焙'; } }); }
 function eduTargets(kind) { const v = visitedIds(), L = allCafes().filter(c => !isClosed(c) && (kind === 'roaster' ? Edu.isRoaster(c) : Edu.hasFilter(c, sigOf(c.id))));
@@ -991,25 +1010,25 @@ const stSideDue = () => window.Story ? Story.sides(storyCtx()).filter(s => s.due
 function qsssEntry() { if (!window.Qsss) return ''; try { return Qsss.entryHtml(esc, visitedIds()); } catch (e) { return ''; } }
 function loyaltyEntry() { if (!window.Loyalty) return ''; let s = {stamped: 0, cards: 0, cardTotal: 0, readySet: false}; try { s = Loyalty.summary(loyaltyCtx()); } catch (e) {}
   const xuan = (typeof isXuan === 'function') && isXuan();
-  return `<a class="edu-entry vwin jwin ly-entry" href="#/loyalty" id="loyaltyEntry"><span class="ee-ic">${xuan ? '🧧' : '🎴'}</span><span class="ee-t"><b>${xuan ? '江湖通行印 · 豆籍卡' : '集卡册'}</b><small>已盖 ${s.stamped} 印 · 故事卡 ${s.cards}/${s.cardTotal}${s.readySet ? ' · 有套卡可兑换' : ''}</small></span><span class="ee-go">›</span></a>`; }
+  return `<a class="edu-entry vwin jwin ly-entry" href="#/loyalty" id="loyaltyEntry">${inkIcon('stamp')}<span class="ee-t"><b>${xuan ? '江湖通行印 · 豆籍卡' : '集卡册'}</b><small>已盖 ${s.stamped} 印 · 故事卡 ${s.cards}/${s.cardTotal}${s.readySet ? ' · 有套卡可兑换' : ''}</small></span><span class="ee-go">›</span></a>`; }
 function stMem(id) {
   if (id === 'lamp') return '江湖的颜色淡了，可巷口的灯还亮着。打卡、地图和小铺，都还热着。';
   if (id === 'first') return '「第一颗」重新开了门。澈和小豆在店里，老焙坐在窗边。以后的打卡，还会把故事带回去。';
   return '老焙、澈、小豆，和这条江湖里的每一间铺子，如今都只在回忆里。你的打卡、地图和小铺，还会一直走下去。';
 }
-function storyEntry() { if (!window.Story) return ''; const x = storyCtx(), n = Story.cur(), N = Story.CH.length, p = Story.progress(), sd = stSideDue(), sdTag = sd ? ' · 🧭有新的支线' : '';
-  if (n === 0) return `<a class="edu-entry vwin jwin story-entry" href="#/story" id="storyEntry"><span class="ee-ic">📜</span><span class="ee-t"><b>主线 · 序章《巷口的灯》</b><small>雨后的第一句，像还没说完的爱。</small></span><span class="ee-go">›</span></a>`;
+function storyEntry() { if (!window.Story) return ''; const x = storyCtx(), n = Story.cur(), N = Story.CH.length, p = Story.progress(), sd = stSideDue(), sdTag = sd ? ' · 有新的支线' : '';
+  if (n === 0) return `<a class="edu-entry vwin jwin story-entry" href="#/story" id="storyEntry">${inkIcon('scroll')}<span class="ee-t"><b>主线 · 序章《巷口的灯》</b><small>雨后的第一句，像还没说完的爱。</small></span><span class="ee-go">›</span></a>`;
   if (n > N) { const end = Story.finished() && Story.ending() ? Story.ENDINGS[Story.ending()] : null;
     const wait = !end && !Story.epiReady(x) ? `再去打卡，凑满 ${Story.EPI_NEED} 家不同的店，结局才会到来（${x.cafes}/${Story.EPI_NEED}）` : '';
-    return `<a class="edu-entry vwin jwin story-entry done" href="#/story" id="storyEntry"><span class="ee-ic">📜</span><span class="ee-t"><b>主线 · 第一颗豆　${end ? '已完结' : '结局未至'}</b><small>${end ? `结局「${esc(end.name)}」 · 称号：${esc(Story.title())}` : wait || '终章在等你'}${sdTag}</small></span><span class="ee-go">›</span></a>`; }
+    return `<a class="edu-entry vwin jwin story-entry done" href="#/story" id="storyEntry">${inkIcon('scroll')}<span class="ee-t"><b>主线 · 第一颗豆　${end ? '已完结' : '结局未至'}</b><small>${end ? `结局「${esc(end.name)}」 · 称号：${esc(Story.title())}` : wait || '终章在等你'}${sdTag}</small></span><span class="ee-go">›</span></a>`; }
   const c = Story.CH[n - 1], gs = Story.goals(n, x).filter(g => !g.opt), ready = Story.complete(n, x), g = gs.find(q => !q.ok), o = !Story.seen('c' + n + 'o');
-  return `<a class="edu-entry vwin jwin story-entry${ready ? ' ready' : ''}" href="#/story" id="storyEntry" data-ch="${n}"><span class="ee-ic">📜</span><span class="ee-t"><b>主线 · 第 ${n} 章《${esc(c.name)}》</b><small>${o ? '新的一章在等你翻开' : ready ? '目标达成！点开听这一章的结局' : esc('目标：' + stGoalText(g))}${sdTag}</small></span><span class="ee-bar"><i style="width:${Math.round(p / N * 100)}%"></i></span><span class="ee-go">›</span></a>`; }
+  return `<a class="edu-entry vwin jwin story-entry${ready ? ' ready' : ''}" href="#/story" id="storyEntry" data-ch="${n}">${inkIcon('scroll')}<span class="ee-t"><b>主线 · 第 ${n} 章《${esc(c.name)}》</b><small>${o ? '新的一章在等你翻开' : ready ? '目标达成！点开听这一章的结局' : esc('目标：' + stGoalText(g))}${sdTag}</small></span><span class="ee-bar"><i style="width:${Math.round(p / N * 100)}%"></i></span><span class="ee-go">›</span></a>`; }
 function storyBar() { if (!window.Story) return ''; const n = Story.cur(), N = Story.CH.length;
-  if (n > N) { if (Story.finished()) return ''; const x = storyCtx(); if (Story.epiReady(x)) return `<a class="edu-entry vwin jwin story-bar ready" href="#/story" id="storyBar"><span class="ee-ic">📜</span><span class="ee-t"><small>终章在等你 · 今天的巷口也亮着</small></span><span class="ee-go">›</span></a>`;
-    return `<a class="edu-entry vwin jwin story-bar" href="#/story" id="storyBar"><span class="ee-ic">📜</span><span class="ee-t"><small>再去打卡，凑满 ${Story.EPI_NEED} 家不同的店（${x.cafes}/${Story.EPI_NEED}）</small></span><span class="ee-go">›</span></a>`; }
-  if (n === 0) return `<a class="edu-entry vwin jwin story-bar" href="#/story" id="storyBar"><span class="ee-ic">📜</span><span class="ee-t"><small>主线 · 序章《巷口的灯》</small></span><span class="ee-go">›</span></a>`;
+  if (n > N) { if (Story.finished()) return ''; const x = storyCtx(); if (Story.epiReady(x)) return `<a class="edu-entry vwin jwin story-bar ready" href="#/story" id="storyBar">${inkIcon('scroll')}<span class="ee-t"><small>终章在等你 · 今天的巷口也亮着</small></span><span class="ee-go">›</span></a>`;
+    return `<a class="edu-entry vwin jwin story-bar" href="#/story" id="storyBar">${inkIcon('scroll')}<span class="ee-t"><small>再去打卡，凑满 ${Story.EPI_NEED} 家不同的店（${x.cafes}/${Story.EPI_NEED}）</small></span><span class="ee-go">›</span></a>`; }
+  if (n === 0) return `<a class="edu-entry vwin jwin story-bar" href="#/story" id="storyBar">${inkIcon('scroll')}<span class="ee-t"><small>主线 · 序章《巷口的灯》</small></span><span class="ee-go">›</span></a>`;
   const x = storyCtx(), c = Story.CH[n - 1], g = Story.goals(n, x).filter(q => !q.opt && !q.ok)[0], o = !Story.seen('c' + n + 'o');
-  return `<a class="edu-entry vwin jwin story-bar${!g ? ' ready' : ''}" href="#/story" id="storyBar" data-ch="${n}"><span class="ee-ic">📜</span><span class="ee-t"><small>第 ${n} 章《${esc(c.name)}》· ${o ? '新的一章在等你翻开' : g ? esc(stGoalText(g)) : '目标达成，点开听结局'}</small></span><span class="ee-go">›</span></a>`; }
+  return `<a class="edu-entry vwin jwin story-bar${!g ? ' ready' : ''}" href="#/story" id="storyBar" data-ch="${n}">${inkIcon('scroll')}<span class="ee-t"><small>第 ${n} 章《${esc(c.name)}》· ${o ? '新的一章在等你翻开' : g ? esc(stGoalText(g)) : '目标达成，点开听结局'}</small></span><span class="ee-go">›</span></a>`; }
 const storyTitleTag = () => window.Story && Story.title() ? ` · 📜${esc(Story.title())}` : '';
 // 好感 card: 老焙 always; 澈 once she has shown up. Gifts of 生豆 (from the idle roastery) raise it a little.
 function stFavCard() { const who = [['laobei', '老焙']]; if (Story.seen('c2c')) who.push(['che', Story.nameOf('che')]);
@@ -1034,12 +1053,22 @@ function stChoicesCard() { const C = Story.state.choices, ks = Object.keys(Story
 function qsssView(arg) {
   const nameOf = id => { const c = cafeById(id); return c ? c.name : ''; };
   const n = arg && /^\d+$/.test(arg) ? +arg : 0;
+  const html = document.documentElement;
   if (n) {
     setTop('《七时四十》', '', true);
     app.innerHTML = Qsss.readerHtml(n, esc, nameOf, visitedIds()) || '<div class="empty">找不到这一章 <a href="#/qsss">返回目录</a></div>';
+    html.dataset.qsss = 'read';
+    delete html.dataset.qsssBar;
+    const paper = document.getElementById('qsssPaper') || document.getElementById('qsssReader');
+    if (paper) paper.addEventListener('click', e => {
+      if (e.target.closest('a,button')) return;
+      if (html.dataset.qsssBar) delete html.dataset.qsssBar;
+      else html.dataset.qsssBar = '1';
+    });
     return;
   }
   setTop('《七时四十》', '', true);
+  html.dataset.qsss = 'list';
   app.innerHTML = Qsss.listHtml(esc, nameOf, visitedIds());
 }
 function storyView() { const x = storyCtx(), n = Story.cur(), N = Story.CH.length, p = Story.progress(), t = Story.title();
@@ -1152,7 +1181,7 @@ const IDLE_LINES = ['小豆：「杯子洗好了，放在最上面那一格。�
 let idleBy = 'laobei', idleTimer = null, idleAwayShown = false, idleAwayTries = 0;
 function idleSummary() { const now = nowMs(), x = idleCtx(), P = Idle.pending(now, x); return {P, x, now, E: Idle.expInfo(now)}; }
 function idleEntry() { if (!window.Idle) return ''; const {P, E} = idleSummary(), ready = P.c >= 10 || (E && E.done), R = Idle.rates(idleCtx());
-  return `<a class="edu-entry vwin jwin idle-entry${ready ? ' ready' : ''}" href="#/idle" id="idleEntry"><span class="ee-ic">${isXuan() ? '🏮' : '☕'}</span><span class="ee-t"><b>老焙的小铺${mem() ? ' · 回忆' : ''}</b><small>${E && E.done ? '🧭 出门的人回来了 · ' : ''}待收 🪙${fmtN(P.c)} · 🫘${fmtN(P.b)} · 每小时约 +${idNum(R.c)}（上限 ${P.capH} 小时）</small></span><span class="ee-go">›</span></a>`; }
+  return `<a class="edu-entry vwin jwin idle-entry${ready ? ' ready' : ''}" href="#/idle" id="idleEntry">${inkIcon('lantern')}<span class="ee-t"><b>老焙的小铺${mem() ? ' · 回忆' : ''}</b><small>${E && E.done ? '出门的人回来了 · ' : ''}待收 ${fmtN(P.c)} 金币 · ${fmtN(P.b)} 生豆 · 每小时约 +${idNum(R.c)}（上限 ${P.capH} 小时）</small></span><span class="ee-go">›</span></a>`; }
 function idleView() { const now = nowMs(), x = idleCtx(); Idle.sync(now); const P = Idle.pending(now, x), R = Idle.rates(x), B = Idle.boostAt(now, x), E = Idle.expInfo(now), M = R.m, coins = totalCoins(), st = Idle.state;
   setTop(isR() ? '老焙的小铺 · 放置' : '老焙的小铺');
   const chips = [M.app ? `学徒 +${Math.round(M.app * 100)}%` : '', M.help ? `帮手 +${Math.round(M.help * 100)}%` : '', M.story ? `主线 +${Math.round(M.story * 100)}%` : '', M.relic ? `旧物 +${Math.round(M.relic * 100)}%` : ''].filter(Boolean);
@@ -1240,7 +1269,7 @@ function npcEncounter(id, replay) { const n = Npc.byId(id); if (!n) return; let 
   $('#npSkip').onclick = e => { e.stopPropagation(); if (replay) return end(); i = pages.length - 1; show(); };
   SFXplay(replay ? 'blip' : 'harvest'); requestAnimationFrame(() => d.classList.add('show')); show(); }
 function npcEntry() { if (!window.Npc) return ''; const k = Npc.count(), N = Npc.NPCS.length;
-  return `<a class="npc-entry vwin jwin" href="#/npc" id="npcEntry"><span class="ne-ic">🎭</span><span class="ne-t"><b>隐藏角色图鉴 ${k}/${N}</b><small>${k ? '有些人只在特定的时候出现……' : '小镇里藏着一些不常露面的人'}</small></span><span class="ne-sil">${Npc.NPCS.slice(0, 5).map(n => npcAva(n.id, !Npc.met(n.id), 'mini')).join('')}</span><span class="ee-go">›</span></a>`; }
+  return `<a class="npc-entry vwin jwin" href="#/npc" id="npcEntry">${inkIcon('mask').replace('ee-ic', 'ne-ic ink-ic')}<span class="ne-t"><b>隐藏角色图鉴 ${k}/${N}</b><small>${k ? '有些人只在特定的时候出现……' : '小镇里藏着一些不常露面的人'}</small></span><span class="ne-sil">${Npc.NPCS.slice(0, 5).map(n => npcAva(n.id, !Npc.met(n.id), 'mini')).join('')}</span><span class="ee-go">›</span></a>`; }
 function npcCodex() { const k = Npc.count(), N = Npc.NPCS.length, x = npcCtx();
   setTop(isR() ? '隐藏角色 · 访客簿' : isF() ? '隐藏角色 · 城镇名录' : '隐藏角色图鉴', '', true);
   app.innerHTML = `<div class="npc-head vwin jwin"><b>🎭 已遇见 ${k}/${N}</b><small>小镇里有 ${N} 位不常露面的角色，只在满足条件时出现。遇见后会记在这里，并送上金币、XP，有两位还会送礼物。</small></div>
@@ -1272,7 +1301,7 @@ const scaAllMods = () => SCAQ.LEVELS.flatMap(L => SCAQ.mods(L.id).map(m => [L.id
 const scaSrcHtml = q => q.s.map(k => SCAQ.SRC[k]).filter(Boolean).map(s => `<a href="${esc(s.u)}" target="_blank" rel="noopener">${esc(s.t)}</a>`).join('<br>');
 const scaLetter = (q, ord, orig) => q.tf ? q.o[orig] : 'ABCD'[ord.indexOf(orig)] + '. ' + q.o[orig];
 function scaEntry() { if (!window.SCAQ) return ''; const all = scaAllMods(), k = all.filter(([l, m]) => SCAQ.progress(l, m).mastered).length, w = SCAQ.state.wrong.length;
-  return `<a class="edu-entry sca-entry vwin jwin" href="#/sca" id="scaEntry"><span class="ee-ic">🎓</span><span class="ee-t"><b>SCA 问答 · 初级 / 中级</b><small>${SCAQ.Q.length} 道练习题 · 已掌握 ${k}/${all.length} 个模块${w ? ` · 错题 ${w}` : ''} · 非官方</small></span><span class="ee-bar"><i style="width:${Math.round(k / all.length * 100)}%"></i></span><span class="ee-go">›</span></a>`; }
+  return `<a class="edu-entry sca-entry vwin jwin" href="#/sca" id="scaEntry">${inkIcon('cap')}<span class="ee-t"><b>SCA 问答 · 初级 / 中级</b><small>${SCAQ.Q.length} 道练习题 · 已掌握 ${k}/${all.length} 个模块${w ? ` · 错题 ${w}` : ''} · 非官方</small></span><span class="ee-bar"><i style="width:${Math.round(k / all.length * 100)}%"></i></span><span class="ee-go">›</span></a>`; }
 const SCA_INTRO = ['我是老焙。除了主线咖啡课，这里还有一套练习题，按 SCA 咖啡技能课程（Coffee Skills Program）的初级（Foundation）和中级（Intermediate）来分。',
   '先说清楚：这不是 SCA 官方题库，也不是考试真题。题目是我根据 SCA 公开的课纲、咖啡标准和可靠资料自己出的，每题都附解析和出处，可以点开核对。',
   'Introduction to Coffee 只有初级；咖啡师技能、冲煮、生豆、烘焙和感官技能都分初级和中级。练习模式答完马上看解析；模考随机抽题，可以计时。',
@@ -1441,7 +1470,9 @@ function loyaltyView() {
     if (cd) {
       const c = M.cards.find(x => x.id === cd.dataset.card); if (!c) return;
       if (!c.owned) return loyaltyOpen(`<h3>${esc(c.face)}</h3><p>这张还是剪影。走到那一步，卡会自己来。不靠抽，也不靠付钱。</p>`);
-      return loyaltyOpen(`<h3>${esc(c.name)}</h3><p>${esc(c.line)}</p>`, {name: c.name, kicker: c.tag === 'hero' ? '侠' : '情', sub: xuan ? '豆籍 · 故事页' : '故事卡', mark: c.tag === 'hero' ? '守' : '念', line: c.line});
+      const clue = c.clue ? `<p class="ly-clue">${esc(c.clue)}</p>` : (c.clueLocked ? `<p class="ly-clue locked">线索将在读完第 ${esc(String(c.unlockChapter))} 章后显示。</p>` : '');
+      const tip = c.tip ? `<p class="ly-tip">点单提示：${esc(c.tip)}</p>` : '';
+      return loyaltyOpen(`<h3>${esc(c.name)}</h3><p>${esc(c.line)}</p>${clue}${tip}`, {name: c.name, kicker: c.tag === 'hero' ? '侠' : '情', sub: xuan ? '豆籍 · 故事页' : '故事卡', mark: c.tag === 'hero' ? '守' : '念', line: c.line});
     }
   };
 }
@@ -1949,6 +1980,8 @@ function render() {
   if (scaTimer) { clearInterval(scaTimer); scaTimer = null; }
   if (idleTimer) { clearInterval(idleTimer); idleTimer = null; }
   app.classList.remove('full'); app.onclick = null;
+  delete document.documentElement.dataset.qsss;
+  delete document.documentElement.dataset.qsssBar;
   const [, name = 'list', arg] = (location.hash || '#/list').split('/');
   const v = views[name] ? name : 'list';
   if (isR() && $('#rkBar')) $('#rkBar').querySelectorAll('.rk-slot').forEach(a => a.classList.toggle('on', a.dataset.rk === v || (a.dataset.rk === 'beans' && v === 'bean')));

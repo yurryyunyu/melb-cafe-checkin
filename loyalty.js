@@ -117,7 +117,19 @@ function faceName(card, owned) {
 function model(ctx) {
   sync(ctx);
   const cafes = (ctx.cafes || []).map(c => { const n = S.stamps[c.id] || 0; return {...c, n, stars: starsOf(n), owned: n > 0}; });
-  const cards = CARDS.map(c => { const owned = hasCard(c.id); return {...c, owned, face: faceName(c, owned), line: owned ? c.line : ''}; });
+  const read = new Set((ctx.qsssRead || []).map(Number));
+  const cards = CARDS.map(c => {
+    const owned = hasCard(c.id);
+    const need = c.unlockChapter != null ? +c.unlockChapter : 0;
+    const clueOn = !need || read.has(need);
+    return {
+      ...c, owned, face: faceName(c, owned),
+      line: owned ? (c.line || '') : '',
+      clue: owned && clueOn ? (c.clue || '') : '',
+      clueLocked: !!(owned && need && !clueOn),
+      tip: owned && c.tip ? c.tip : ''
+    };
+  });
   const sets = SETS.map(s => ({...s, ...setProgress(s.id, ctx)}));
   return {cafes, cards, sets, stamped: cafes.filter(c => c.owned).length};
 }
