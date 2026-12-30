@@ -1,0 +1,55 @@
+/* 两城共用界面色板。白天为默认，夜间挂在 html[data-live-phase="night"] 或 html[data-ui-night]。 */
+:root {
+  --ui-paper: #F6F1E8;
+  --ui-surface: #FBF8F2;
+  --ui-paper-deep: #EFE8DC;
+  --ui-ink: #1A1613;
+  --ui-muted: #5A524C;
+  --ui-gold: #C49A4A;
+  --ui-gold-text: #856832;
+  --ui-seal: #B8322A;
+  --ui-seal-text: #B8322A;
+  --ui-on-accent: #F6F1E8;
+  --ui-on-gold: #1A1613;
+  --ui-line: #C49A4A;
+
+  --ui-border: 1px solid var(--ui-line);
+  --ui-border-strong: 2px solid var(--ui-ink);
+  --ui-radius: 6px;
+  --ui-radius-pill: 999px;
+  --ui-shadow: 0 2px 6px rgba(26, 22, 19, 0.12);
+
+  --ui-font-title: 22px;
+  --ui-font-section: 16px;
+  --ui-font-card: 16px;
+  --ui-font-body: 14px;
+  --ui-font-label: 12px;
+  --ui-font-nav: 13px;
+
+  --ui-icon-src: 16px;
+  --ui-icon-nav: 32px;
+
+  --city-melb-cinnabar: #B3342B;
+  --city-melb-gold: #C9A45A;
+  --city-melb-jade: #7FAE95;
+  --city-sh-yellow: #FFD23F;
+  --city-sh-red: #E2402F;
+  --city-sh-blue: #2E7DC8;
+  --city-sh-ink: #1B1410;
+}
+
+html[data-live-phase="night"],
+html[data-ui-night] {
+  --ui-paper: #1A1613;
+  --ui-surface: #2A2623;
+  --ui-paper-deep: #2A2623;
+  --ui-ink: #F6F1E8;
+  --ui-muted: #9C9794;
+  --ui-gold: #C49A4A;
+  --ui-gold-text: #C49A4A;
+  --ui-seal: #B8322A;
+  --ui-seal-text: #D17A75;
+  --ui-on-accent: #F6F1E8;
+  --ui-on-gold: #1A1613;
+  --ui-line: #C49A4A;
+}

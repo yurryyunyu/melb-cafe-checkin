@@ -479,3 +479,66 @@ html[data-xuan] .xu-barista .vh-row{margin:0 0 6px}
 html[data-xuan] .xu-b-say{font-size:16px;line-height:1.6;color:#2a2018;min-height:2.4em}
 html[data-xuan] .xu-b-talk{flex:none;align-self:center;width:40px;height:40px;padding:0;border-radius:50%;border:1px solid #4a0e0a;background:linear-gradient(180deg,#c8493c,#7a1c16);color:#fff3dc;font-family:var(--xserif,"Noto Serif SC","Songti SC",Georgia,serif);font-size:15px;font-weight:700;letter-spacing:.12em;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(240,215,154,.5)}
 html[data-xuan] .xu-b-talk:active{transform:translateY(1px)}
+
+/* ================= v48 第一轮风格修改（共用风格指南 /workspace/cafe-apps-style） ================= */
+/* 9. 共用色板：页面底、正文指向 palette.css 变量 */
+html[data-theme=jrpg][data-xuan]{background-color:var(--ui-paper)!important}
+html[data-theme=jrpg][data-xuan][data-live-phase=night]{background-color:var(--ui-paper)!important}
+/* 1. 夜间区块标题「章节」「设置」 */
+html[data-xuan][data-live-phase=night] .section-title{color:var(--ui-ink)}
+html[data-xuan][data-live-phase=night] .section-title small{color:var(--ui-muted)}
+/* 2. 夜间记录页空状态说明（在 .empty 里，原来只有 #app 直接子元素变浅） */
+html[data-xuan][data-live-phase=night] .empty :is(.hint,p){color:#F6F1E8}
+html[data-xuan] .empty-state .es-s{color:#5A524C}
+/* 3. 「招牌」标签：卡片规则把 b 改成了深棕，这里用更高优先级改回浅字 */
+html[data-xuan] .card .sig-line b,html[data-xuan] .sig-line b{background:var(--ui-seal);color:var(--ui-on-accent);font-size:12px}
+/* 4. 「今天就一件事」 */
+html[data-xuan] .today-card .td-k,html[data-xuan][data-live-phase=night] .today-card .td-k{opacity:1;color:#5A524C}
+/* 5. 「未解锁」徽章：列表里有金色底，给徽章自己的浅底 */
+html[data-xuan] .badge-new{color:#5A524C;background:#FBF8F2;border-color:#FBF8F2}
+/* 6. 未开放章节：去掉整卡透明度 */
+html[data-xuan] .story-ch.locked{opacity:1}
+html[data-xuan] .story-ch.locked .ec-t b{color:#1A1613}
+html[data-xuan] .story-ch.locked .ec-t small,html[data-xuan] .story-ch.locked .ec-n{opacity:1;color:#5A524C}
+html[data-xuan] .story-ch .ec-t small{opacity:1}
+html[data-xuan] .edu-entry .ee-t small,html[data-xuan] .story-bar .ee-t small{opacity:1;color:#5A524C}
+/* 7. 地图标签：最小 12px，不透明底，深色字 */
+html[data-xuan] .xu-plq,html[data-xuan] .px-mk.locked .xu-plq{background:#FBF8F2;border-color:rgba(138,120,92,.75)}
+html[data-xuan] .xu-plq .px-name,html[data-xuan] .xu-plq.long .px-name,html[data-xuan] .xu-plq.xlong .px-name,html[data-xuan] .px-mk.locked .xu-plq .px-name{font-size:12px;color:#1A1613}
+html[data-xuan] .xu-plq .px-no{font-size:12px;min-width:17px;height:17px;background:#5A524C;color:#F6F1E8}
+html[data-xuan] .px-mk.done .xu-plq .px-no{background:#B8322A;color:#F6F1E8}
+html[data-xuan] .px-street{font-size:12px;color:#1A1613;background:#FBF8F2;padding:1px 3px;border-radius:2px;text-shadow:none}
+/* 8. 足迹页辅助文字（夜间卡片仍是浅底，所以夜间也用深色次要文字） */
+html[data-xuan] .gr-set-st{color:#5A524C}
+html[data-xuan] :is(#app, #sheet) .settings small.hint,html[data-xuan] :is(#app, #sheet) .settings .hint{color:#5A524C}
+html[data-xuan] small.hint{font-size:12px}
+/* 10. 底栏图标：16×16 源图，显示 32×32 */
+html[data-xuan] #tabbar .ti{display:flex;align-items:center;justify-content:center;width:32px;height:32px;font-size:0;filter:none;opacity:1;color:#C9A45A}
+html[data-xuan] #tabbar a.active .ti{color:#F0DBA6}
+html[data-xuan] #tabbar .ti-ico{display:block;width:32px;height:32px}
+html[data-xuan] .cam-circle{color:#F6F1E8}
+html[data-xuan] .cam-circle:after{content:none}
+html[data-xuan] .cam-circle .ti-ico{display:block;width:32px;height:32px;position:relative;z-index:1}
+html[data-theme][data-skin=valley] #tabbar .ti .ti-ico,html[data-theme][data-skin=valley] .cam-circle .ti-ico{display:none}
+/* 5b. 列表滚动后 Patricia 的「未解锁」只露出顶栏下沿那 1px 金线 #b08c4f，改成浅金线 */
+html[data-xuan] #topbar{border-bottom-color:#EBD7A8}
+/* 7b. 店名牌压在建筑图上面 */
+html[data-xuan] .xu-plq,html[data-xuan] .px-street{z-index:9001}
+/* 7c. 雾层降到店标和街道名下面，编号不再被雾盖住 */
+html[data-xuan] .xu-sky{z-index:0}
+/* 7d. Code Black Flinders Lane 不再省略，允许两行，不改店名 */
+html[data-xuan] .xu-plq.xlong{width:max-content}
+html[data-xuan] .xu-plq.xlong .px-name{max-width:none;white-space:nowrap;overflow:visible;text-overflow:clip;letter-spacing:0}
+/* 11. 夜间连载目录和章节标题 */
+html[data-xuan][data-live-phase=night] .qsss-head h2,
+html[data-xuan][data-live-phase=night] .qsss-head p,
+html[data-xuan][data-live-phase=night] .qsss-title{color:#F6F1E8;opacity:1}
+/* 12. 连载目录锁定章节 */
+html[data-xuan] .qsss-ch.locked b{opacity:1;color:#1A1613}
+html[data-xuan] .qsss-ch .qc-n,html[data-xuan] .qsss-ch small,html[data-xuan] .qsss-ch .qc-tag,
+html[data-xuan] .qsss-ch.locked .qc-n,html[data-xuan] .qsss-ch.locked .qc-tag{opacity:1;color:#5A524C}
+html[data-xuan] .qsss-ch .qc-tag{font-size:12px}
+/* 15. 水墨图标按整数倍显示：28 源图用 28，锁 20 源图用 20 */
+html[data-xuan] .vl-quests .ink-ic,html[data-xuan] .vl-quests .ink-ic svg,html[data-xuan] .vl-quests.folded .ink-ic svg{width:28px;height:28px}
+html[data-xuan] .qc-lock{width:20px;height:20px;opacity:1}
+html[data-xuan] .qsss-ch.locked .qc-lock{opacity:1}

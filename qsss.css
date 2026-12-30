@@ -79,3 +79,9 @@ html[data-qsss=read][data-qsss-bar] #tabbar{transform:none;transition:transform 
 html[data-qsss=read]:not([data-qsss-bar]) #app{padding-bottom:calc(28px + var(--safe-b,0px))}
 html[data-qsss=read][data-qsss-bar] #app{padding-bottom:calc(120px + var(--safe-b,0px))}
 html[data-qsss=read][data-qsss-bar] .qsss-reader{padding-bottom:calc(24px + var(--safe-b,0px))}
+/* v48: 锁定章节去掉压暗，标题和说明达到可读对比 */
+html[data-xuan] .qsss-ch.locked b{opacity:1;color:#1A1613}
+html[data-xuan] .qsss-ch .qc-n,html[data-xuan] .qsss-ch small,html[data-xuan] .qsss-ch .qc-tag,
+html[data-xuan] .qsss-ch.locked .qc-n,html[data-xuan] .qsss-ch.locked .qc-tag{opacity:1;color:#5A524C}
+html[data-xuan] .qsss-ch .qc-tag{font-size:12px}
+html[data-xuan] .qsss-ch.locked .qc-lock,html[data-xuan] .qc-lock{opacity:1;width:20px;height:20px}

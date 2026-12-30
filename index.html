@@ -53,6 +53,7 @@
   html.booted #boot{display:none}
   @keyframes bootb{to{transform:translateY(-6px)}}
 </style>
+<link rel="stylesheet" href="palette.css">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="jrpg.css">
 <link rel="stylesheet" href="valley.css">
@@ -80,11 +81,11 @@
 <input type="file" id="camInput" accept="image/*" capture="environment" hidden>
 <input type="file" id="pickInput" accept="image/*" hidden>
 <nav id="tabbar">
-  <a href="#/list" data-tab="list"><span class="ti">☕</span><span>发现</span></a>
-  <a href="#/map" data-tab="map"><span class="ti">🗺️</span><span>地图</span></a>
-  <button id="camBtn" aria-label="拍照：打卡 / 拍豆子"><span class="cam-circle">📷</span><span class="cam-label">拍照</span></button>
-  <a href="#/records" data-tab="records"><span class="ti">📒</span><span>记录</span></a>
-  <a href="#/footprint" data-tab="footprint"><span class="ti">👣</span><span>足迹</span></a>
+  <a href="#/list" data-tab="list"><span class="ti"><svg class="ti-ico" viewBox="0 0 16 16" width="32" height="32" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" shape-rendering="crispEdges"><path d="M3.5 6.5h7v4a3 3 0 0 1-3 3h-1a3 3 0 0 1-3-3z"/><path d="M10.5 7.5h1.5a1.5 1.5 0 0 1 0 3h-1.5"/><path d="M2.5 14.5h9"/><path d="M5.5 4.5V2.5M8.5 4.5V2.5"/></svg></span><span>发现</span></a>
+  <a href="#/map" data-tab="map"><span class="ti"><svg class="ti-ico" viewBox="0 0 16 16" width="32" height="32" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" shape-rendering="crispEdges"><path d="M1.5 4.5l4-2 5 2 4-2v9l-4 2-5-2-4 2z"/><path d="M5.5 2.5v9M10.5 4.5v9"/></svg></span><span>地图</span></a>
+  <button id="camBtn" aria-label="拍照：打卡 / 拍豆子"><span class="cam-circle"><svg class="ti-ico" viewBox="0 0 16 16" width="32" height="32" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" shape-rendering="crispEdges"><path d="M1.5 5.5h3l1-2h5l1 2h3v8h-13z"/><circle cx="8" cy="9.5" r="2.5"/></svg></span><span class="cam-label">拍照</span></button>
+  <a href="#/records" data-tab="records"><span class="ti"><svg class="ti-ico" viewBox="0 0 16 16" width="32" height="32" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" shape-rendering="crispEdges"><path d="M3.5 1.5h9v13h-9z"/><path d="M5.5 1.5v13"/><path d="M7.5 5.5h3M7.5 8h3"/></svg></span><span>记录</span></a>
+  <a href="#/footprint" data-tab="footprint"><span class="ti"><svg class="ti-ico" viewBox="0 0 16 16" width="32" height="32" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" shape-rendering="crispEdges"><path d="M5.5 2.5c1.5 0 2 1.5 2 3.5s-.5 3-2 3-2-1-2-3 .5-3.5 2-3.5z"/><path d="M4 10.5h3v2a1.5 1.5 0 0 1-3 0z"/><path d="M10.5 5.5c1.5 0 2 1.5 2 3.5s-.5 3-2 3-2-1-2-3 .5-3.5 2-3.5z"/><path d="M9 13.5h3"/></svg></span><span>足迹</span></a>
 </nav>
 <div id="sheetWrap" class="hidden"><div id="sheetBg"></div><div id="sheet"></div></div>
 <div id="toast"></div>

@@ -240,7 +240,97 @@ function decorate({world, M, W, H, sprites, visited}) {
       [[bw * .82, bh * .5 - ph / 2], [bw * .18 - pw, bh * .5 - ph / 2], [bw * .82, bh * .2], [bw * .18 - pw, bh * .2], [bw * .82, bh * .8 - ph / 2], [bw * .18 - pw, bh * .8 - ph / 2]].forEach(([lx, ly]) => cand.push([lx, ly, 2]));
       let best = null, bs = 1e12; cand.forEach(([lx, ly, pen], ci) => { let x = ox + lx, y = oy + ly; x = Math.max(2, Math.min(W * s - pw - 2, x)); y = Math.max(2, Math.min(H * s - ph - 2, y)); const r = {x, y, w: pw, h: ph}, sc = cost(r, i) + pen * 40 + ci * .5; if (sc < bs) { bs = sc; best = r; } });
       t.style.left = Math.round(best.x - ox) + 'px'; t.style.top = Math.round(best.y - oy) + 'px'; plq.push(best); });
+    keepInFrame(plq);
   };
+  // v48: labels stay with their own cafe. If the marker is on screen but its label sticks out of the visible frame,
+  // flip / offset the label to another spot beside the same marker. If the marker itself is off screen, leave the label with it.
+  const wrap = world.parentElement;
+  const keepInFrame = plq => {
+    if (!wrap) return;
+    const wr = wrap.getBoundingClientRect(), bl = wrap.clientLeft, bt = wrap.clientTop;
+    const fr = {left: wr.left + bl + 2, top: wr.top + bt + 2, right: wr.left + bl + wrap.clientWidth - 2, bottom: wr.top + bt + wrap.clientHeight - 2};
+    const shift = (el, dx, dy) => { if (dx) el.style.left = ((parseFloat(el.style.left) || 0) + dx) + 'px'; if (dy) el.style.top = ((parseFloat(el.style.top) || 0) + dy) + 'px'; };
+    const inside = r => r.left >= fr.left - 0.5 && r.right <= fr.right + 0.5 && r.top >= fr.top - 0.5 && r.bottom <= fr.bottom + 0.5;
+    const offscreen = r => r.right <= fr.left || r.left >= fr.right || r.bottom <= fr.top || r.top >= fr.bottom;
+    const hits = (a, b) => Math.min(a.right, b.right) - Math.max(a.left, b.left) > 1 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 1;
+    const streets = [...world.querySelectorAll('.px-street')];
+    const plaques = cafes.map(o => o.el.querySelector('.xu-plq'));
+    const others = el => [...plaques, ...streets].filter(x => x && x !== el).map(x => x.getBoundingClientRect());
+    const heroEl = world.querySelector('.px-hero'); const heroRect = () => heroEl ? heroEl.getBoundingClientRect() : null;
+    const heroHit = r => { const h = heroRect(); return h && h.width > 0 && hits(r, h) ? 1 : 0; };
+    const nHits = (r, el) => others(el).filter(o => hits(r, o)).length;
+    cafes.forEach(o => {
+      const t = o.el.querySelector('.xu-plq'); if (!t) return;
+      const mk = o.el.getBoundingClientRect();
+      if (offscreen(mk)) return; // marker off screen: its label goes with it
+      const r0 = t.getBoundingClientRect();
+      if (inside(r0) && nHits(r0, t) === 0 && !heroHit(r0)) return;
+      const l0 = t.style.left, t0 = t.style.top, pw = r0.width, ph = r0.height;
+      const ml = parseFloat(l0) || 0, mt = parseFloat(t0) || 0; // current offset relative to marker element
+      const mLeft = r0.left - ml, mTop = r0.top - mt; // marker element origin in viewport coords
+      const mw = mk.width, mh = mk.height;
+      const cands = [];
+      [mk.bottom - ph * .35, mk.top - ph * .55, mk.bottom + ph * .75, mk.top - ph * 1.6, mk.top + mh * .5 - ph / 2].forEach(y => {
+        [mk.left + mw / 2 - pw / 2, mk.right - pw * .3, mk.left - pw * .7, mk.right - pw, mk.left, mk.right + 2, mk.left - pw - 2].forEach(x => cands.push([x, y]));
+      });
+      [mk.top + mh * .2, mk.top + mh * .8 - ph / 2].forEach(y => { cands.push([mk.right + 2, y]); cands.push([mk.left - pw - 2, y]); });
+      let best = null, bs = 1e12;
+      cands.forEach(([x, y], ci) => {
+        const r = {left: x, right: x + pw, top: y, bottom: y + ph};
+        if (!inside(r)) return;
+        const dist = Math.hypot(x - r0.left, y - r0.top);
+        const sc = nHits(r, t) * 10000 + heroHit(r) * 5000 + dist + ci * .1;
+        if (sc < bs) { bs = sc; best = [x, y]; }
+      });
+      if (!best) {
+        // nothing beside the marker fits fully: keep the label attached, only nudge it inside if it still touches the marker
+        let dx = 0, dy = 0;
+        if (r0.left < fr.left) dx = fr.left - r0.left; else if (r0.right > fr.right) dx = fr.right - r0.right;
+        if (r0.top < fr.top) dy = fr.top - r0.top; else if (r0.bottom > fr.bottom) dy = fr.bottom - r0.bottom;
+        const nr = {left: r0.left + dx, right: r0.right + dx, top: r0.top + dy, bottom: r0.bottom + dy};
+        if (hits({left: nr.left - 6, right: nr.right + 6, top: nr.top - 6, bottom: nr.bottom + 6}, mk)) shift(t, dx, dy);
+        return;
+      }
+      t.style.left = Math.round(best[0] - mLeft) + 'px'; t.style.top = Math.round(best[1] - mTop) + 'px';
+    });
+    // street names: only nudge a partly visible one inside; leave fully off-screen ones where they are
+    streets.forEach(l => {
+      const r = l.getBoundingClientRect();
+      if (offscreen(r) || inside(r)) return;
+      let dx = 0, dy = 0;
+      if (r.left < fr.left) dx = fr.left - r.left; else if (r.right > fr.right) dx = fr.right - r.right;
+      if (r.top < fr.top) dy = fr.top - r.top; else if (r.bottom > fr.bottom) dy = fr.bottom - r.bottom;
+      shift(l, dx, dy);
+    });
+    // separate overlaps among visible labels by moving a plaque to another spot beside its own marker
+    const visible = el => { const r = el.getBoundingClientRect(); return !offscreen(r); };
+    for (let pass = 0; pass < 12; pass++) {
+      let changed = false;
+      for (const o of cafes) {
+        const t = o.el.querySelector('.xu-plq'); if (!t || !visible(t)) continue;
+        const r = t.getBoundingClientRect();
+        if (nHits(r, t) === 0 && !heroHit(r)) continue;
+        const mk = o.el.getBoundingClientRect(); if (offscreen(mk)) continue;
+        const l0 = t.style.left, t0 = t.style.top, pw = r.width, ph = r.height;
+        const mLeft = r.left - (parseFloat(l0) || 0), mTop = r.top - (parseFloat(t0) || 0);
+        const before = nHits(r, t) * 10 + heroHit(r);
+        let best = null, bs = 1e12;
+        const cands = [];
+        [mk.bottom - ph * .35, mk.top - ph * .55, mk.bottom + ph * .75, mk.top - ph * 1.6, mk.top + mk.height * .5 - ph / 2].forEach(y => {
+          [mk.left + mk.width / 2 - pw / 2, mk.right - pw * .3, mk.left - pw * .7, mk.right - pw, mk.left, mk.right + 2, mk.left - pw - 2].forEach(x => cands.push([x, y]));
+        });
+        cands.forEach(([x, y], ci) => {
+          const c = {left: x, right: x + pw, top: y, bottom: y + ph};
+          if (!inside(c)) return;
+          const sc = nHits(c, t) * 10000 + heroHit(c) * 5000 + Math.hypot(x - r.left, y - r.top) + ci * .1;
+          if (sc < bs) { bs = sc; best = [x, y, nHits(c, t) * 10 + heroHit(c)]; }
+        });
+        if (best && best[2] < before) { t.style.left = Math.round(best[0] - mLeft) + 'px'; t.style.top = Math.round(best[1] - mTop) + 'px'; changed = true; }
+      }
+      if (!changed) break;
+    }
+  };
+  if (wrap && !wrap.dataset.plqScroll) { wrap.dataset.plqScroll = '1'; wrap.addEventListener('scroll', () => { if (!gone && world.isConnected) requestAnimationFrame(run); }, {passive: true}); }
   let lastS = 1, gone = false; const run = () => { if (gone || !world.isConnected) return; place(lastS); world.dataset.plq = '1'; };
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => requestAnimationFrame(run)); // re-place once Kaiti/Songti metrics are final
   return {critters: 0, layout: s => { lastS = s; requestAnimationFrame(run); }, remove() { gone = true; d.remove(); }};
