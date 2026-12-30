@@ -426,6 +426,7 @@ window.Xuan = {on, C, SERIF, pavilion, iconUrl, drawHero, portrait, box, paintGr
       const light = lum(rgb) > .18;
       cur = {rgb,light};
       if (light !== parent.light) mark = light ? 'light' : 'dark';
+      if (e.classList.contains('card') || (e.classList.contains('name') && e.parentElement && e.parentElement.closest('.card'))) mark = light ? 'light' : 'dark';
       surfaces.set(e,cur);
       if (mark) { if (e.getAttribute('data-ui-surface') !== mark) e.setAttribute('data-ui-surface',mark); }
       else if (e.hasAttribute('data-ui-surface')) e.removeAttribute('data-ui-surface');

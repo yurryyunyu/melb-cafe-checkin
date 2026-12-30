@@ -558,3 +558,17 @@ html[data-theme][data-skin=valley] #tabbar a .ti,html[data-theme][data-skin=vall
 html[data-theme][data-skin=valley] .cam-circle:before{width:32px;height:32px;flex:none;background-size:32px 32px}
 /* 8. 首页天气 */
 html[data-xuan] .lw-strip .lw-meta small{font-size:12px}
+
+/* ================= v50 第四轮风格修改 ================= */
+/* 浅色卡片和店名使用共用墨色；夜间深色卡片保持浅字 */
+html[data-xuan]:not([data-live-phase=night]) .card,
+html[data-xuan]:not([data-live-phase=night]) .card .name,
+html[data-xuan][data-live-phase=night] .card[data-ui-surface=light],
+html[data-xuan][data-live-phase=night] .card[data-ui-surface=light] .name,
+html[data-xuan][data-live-phase=night] .card .name[data-ui-surface=light]{color:#1A1613!important}
+/* 隐藏角色图鉴说明完整显示 */
+html[data-xuan] #homeMore #npcEntry .ne-t small{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;height:auto}
+/* 牧场主题足迹页入口 */
+html[data-theme][data-ranch] #rkBar .rk-slot small{font-size:12px;line-height:1.2;white-space:nowrap}
+/* 街名显示在建筑上方；地图脚本会写入行内 z-index，因此覆盖它 */
+html[data-xuan] .px-street{z-index:9001!important}
