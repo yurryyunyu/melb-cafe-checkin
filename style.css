@@ -560,7 +560,7 @@ html[data-theme][data-skin=valley] .closed-note{background:var(--cream2);border:
 .web-box .web-btn .web-ic{width:18px;height:18px}.web-box .web-btn.ig .web-ic{color:#b0407a}
 html[data-skin=valley] .web-chip{border:2px solid var(--woodX,#3a2414);border-radius:4px;background:linear-gradient(#fbf3dc,#e8d4a4);color:var(--ink,#3a2414);box-shadow:inset 0 1px 0 #fffbe8,0 2px 0 var(--woodX,#3a2414)}
 html[data-skin=valley] .web-box .web-btn{border-radius:6px}
-html[data-theme=jrpg]:not([data-skin]) .web-chip{background:#1a2280;border:2px solid #fff;border-radius:4px;color:#fff}
+html[data-theme=jrpg]:not([data-skin]) .web-chip{background:var(--fixed-dark);border:2px solid #fff;border-radius:4px;color:#fff}
 html[data-theme=foundation] .web-chip{background:#fbf3df;border-color:var(--fd-edge);color:var(--fd-wood)}
 html[data-theme=foundation] .web-chip.ig{color:#9a3a6a}
 /* 🎭 hidden NPCs: home entry, codex, encounter dialogue (shares .edu-dlg theming), map visitor */

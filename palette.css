@@ -53,3 +53,16 @@ html[data-ui-night] {
   --ui-on-gold: #1A1613;
   --ui-line: #C49A4A;
 }
+
+/* v55：控件使用的固定锁定色，白天和夜间保持同一目标色。 */
+:root {
+  --fixed-surface: #FBF8F2;
+  --fixed-paper-deep: #EFE8DC;
+  --fixed-muted: #5A524C;
+  --fixed-bronze: #856832;
+  --fixed-dark: #2A2623;
+  --city-melb-gold-rgb: 201, 164, 90;
+  --fixed-bronze-rgb: 133, 104, 50;
+  --fixed-paper-deep-rgb: 239, 232, 220;
+  --fixed-surface-rgb: 251, 248, 242;
+}
